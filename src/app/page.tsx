@@ -1,7 +1,7 @@
-export default function Home() {
-  return (
-    <div>
-      Qalau Landing App
-    </div>
-  );
-}
+import { WelcomePage } from "@/features";
+
+const WelcomeApp = () => {
+  return <WelcomePage />;
+};
+
+export default WelcomeApp;
