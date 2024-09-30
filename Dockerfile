@@ -1,19 +1,14 @@
-# Install dependencies only when needed
-FROM node:19-alpine AS deps
+# Stage 1: Build the Next.js application
+FROM node:19 as builder
 WORKDIR /app
-COPY package.json package-lock.json* yarn.lock* ./ 
-RUN npm install --frozen-lockfile || yarn install --frozen-lockfile
-
-# Rebuild the source code only when needed
-FROM node:19-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+COPY package*.json ./
+RUN npm install
 COPY . .
-RUN npm run build
+RUN npm run build && npm run export
 
-# Production stage using Nginx
-FROM nginx:stable-alpine AS production
-COPY --from=builder /app/.next /usr/share/nginx/html
+# Stage 2: Serve with Nginx
+FROM nginx:stable-alpine
+COPY --from=builder /app/out /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
