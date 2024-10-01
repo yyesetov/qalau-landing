@@ -1,0 +1,17 @@
+.wrapper {
+    gap: 24px;
+    display: flex;
+    align-items: flex-start;
+}
+.blockWrapper {
+    height: 400px;
+    width: calc(25% - 12px);
+
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--block-secondary);
+}
+.image {
+    width: 100px;
+    height: 100px;
+}

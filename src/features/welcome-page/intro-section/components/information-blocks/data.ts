@@ -1,0 +1,31 @@
+import File from '../../assets/file.png';
+import Clock from '../../assets/clock.png';
+import Settings from '../../assets/settings.png';
+import Building from '../../assets/building.png';
+
+export const BLOCKS = [
+  {
+    id: 1,
+    title: 'Сокращение расходов на бумагу',
+    description: 'В среднем, расход меньше на 18 тонн в год',
+    image: File,
+  },
+  {
+    id: 2,
+    title: 'Сокращение срока документооборота',
+    description: 'Процесс ускоряется и упрощается до нескольких кликов',
+    image: Clock,
+  },
+  {
+    id: 3,
+    title: 'Прозрачность всех процессов',
+    description: 'В среднем, расход меньше на 18 тонн в год',
+    image: Settings,
+  },
+  {
+    id: 4,
+    title: 'Эффективное управление проектами',
+    description: 'Подсветка «алертов», статистика, продуманные уведомления',
+    image: Building,
+  },
+];

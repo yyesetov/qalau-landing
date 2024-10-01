@@ -1,0 +1,19 @@
+.wrapper {
+    padding: 24px
+}
+.title {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 72px;
+}
+.description {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+}
+
+.infoWrapper {
+    gap: 16px;
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,31 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--text-primary);
+    background: white;
+    font-family: var(--font-family);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-primary: #F3C52C;
+
+    --text-primary: #222325;
+    --text-secondary: #818181;
+
+    --block-primary: #ECF5FB;
+    --block-secondary: #7F889A;
+
+    --background-default: #FFFFFF;
+    --background-primary: #222325;
+    --background-secondary: #F4F4F4;
+}

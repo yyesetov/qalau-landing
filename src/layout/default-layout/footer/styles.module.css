@@ -1,0 +1,29 @@
+.wrapper {
+    padding: 16px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--background-secondary);
+}
+
+.text {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.linkWrapper {
+    gap: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.link {
+    cursor: pointer;
+}
+.link:hover {
+    text-decoration: underline;
+}

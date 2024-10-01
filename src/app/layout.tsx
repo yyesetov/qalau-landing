@@ -1,6 +1,7 @@
 import { Onest } from 'next/font/google';
 import { DefaultLayout } from "@/layout";
 import type { Metadata } from "next";
+import '../styles/globals.css';
 
 const onest = Onest({ subsets: ['latin', 'cyrillic'] });
 
