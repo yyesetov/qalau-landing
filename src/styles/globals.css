@@ -17,6 +17,7 @@ a {
 }
 
 :root {
+    /* colors */
     --brand-primary: #F3C52C;
 
     --text-primary: #222325;
@@ -28,4 +29,10 @@ a {
     --background-default: #FFFFFF;
     --background-primary: #222325;
     --background-secondary: #F4F4F4;
+
+    /* breakpoints */
+    --xs: 0px;
+    --sm: 600px;
+    --md: 900px;
+    --lg: 1100px;
 }

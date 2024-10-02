@@ -8,7 +8,7 @@ const InformationBlocks: React.FC = () => {
       {BLOCKS.map(({ id, image, title, description }) => (
         <div key={id} className={styles.block}>
           <Image src={image} alt={title} className={styles.image}/>
-          <div className={styles.footerWrapper}>
+          <div className={styles.content}>
             <div className={styles.title}> {title} </div>
             <div className={styles.description}> {description} </div>
           </div>

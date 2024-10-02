@@ -14,12 +14,14 @@ const WelcomePage: React.FC = () => {
         Наша система позволяет автоматизировать процессы строительства 
         для эффективного управления проектами
       </p>
+
       <div className={styles.content}>
         <InformationBlocks />
         <InformationButtons />
         <InformationBlogs />
         <InformationSponsors />
       </div>
+      
     </div>
   );
 };

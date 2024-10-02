@@ -1,6 +1,7 @@
 .wrapper {
     gap: 32px;
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
 }
@@ -15,4 +16,23 @@
     font-size: 16px;
     font-weight: 500;
     line-height: 20px;
+}
+
+
+/* --lg */
+@media (max-width: 1100px) {
+    .sponsor {
+        width: calc(50% - 24px);
+    }
+}
+/* --sm */
+@media (max-width: 600px) {
+    .sponsor {
+        width: 100%;
+        align-items: center;
+    }
+    .title {
+        text-align: center;
+        font-size: 14px;
+    }
 }
