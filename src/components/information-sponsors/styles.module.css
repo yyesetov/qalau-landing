@@ -1,0 +1,18 @@
+.wrapper {
+    gap: 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.sponsor {
+    width: calc(25% - 24px);
+
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+}

@@ -4,7 +4,7 @@
     align-items: flex-start;
     flex-wrap: wrap;
 }
-.blockWrapper {
+.block {
     padding: 24px;
     height: 400px;
     width: calc(25% - 18px);
@@ -41,7 +41,7 @@
 }
 
 @media (max-width: 1100px) {
-    .blockWrapper {
+    .block {
         height: 300px;
     }
     .image {
@@ -63,7 +63,7 @@
 }
 
 @media (max-width: 850px) {
-    .blockWrapper {
+    .block {
         width:  calc(50% - 12px);
     }
 }
@@ -72,7 +72,7 @@
     .wrapper {
         gap: 8px
     }
-    .blockWrapper {
+    .block {
         width: 100%;
         height: 200px;
 

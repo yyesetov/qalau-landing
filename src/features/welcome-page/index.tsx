@@ -1,12 +1,25 @@
 import React from 'react';
-import IntroSection from './intro-section';
 import styles from './styles.module.css';
+import { InformationBlocks, InformationBlogs, InformationButtons, InformationSponsors } from '@/components';
 
 
 const WelcomePage: React.FC = () => {
   return (
     <div className={styles.wrapper}>
-      <IntroSection />
+      <h2 className={styles.title}> 
+        Информационная система
+        по цифровизации строительной отрасли 
+      </h2>
+      <p className={styles.description}> 
+        Наша система позволяет автоматизировать процессы строительства 
+        для эффективного управления проектами
+      </p>
+      <div className={styles.content}>
+        <InformationBlocks />
+        <InformationButtons />
+        <InformationBlogs />
+        <InformationSponsors />
+      </div>
     </div>
   );
 };

@@ -1,1 +1,0 @@
-export { default as InformationBlocks } from './information-blocks';

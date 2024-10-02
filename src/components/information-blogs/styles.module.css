@@ -1,0 +1,40 @@
+.wrapper {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.contentTitle {
+    font-size: 64px;
+    font-weight: 700;
+} 
+.content {
+    gap: 16px;
+    width: 100%;
+    max-width: 800px;
+
+    display: flex;
+}
+.blog {
+    padding: 32px;
+    height: 450px;
+    width: calc(50% - 8px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    cursor: pointer;
+    border-radius: 24px;
+    background-color: var(--block-primary);
+}
+.title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    text-decoration: underline;
+}
+.description {
+    font-size: 14px;
+    line-height: 18px;
+}
