@@ -1,4 +1,4 @@
-import AO_Kaz from '../../assets/information-sponsors/AO_KAZ.png';
+import AO_Kaz from '../../assets/information-sponsors/AO_Kaz.png';
 import Emblem from '../../assets/information-sponsors/Emblem.png';
 import GV_Expert from '../../assets/information-sponsors/GV_Expert.png';
 
