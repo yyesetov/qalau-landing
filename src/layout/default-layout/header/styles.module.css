@@ -38,3 +38,12 @@
     border-bottom: 2px solid;
     border-color: var(--brand-primary);
 }
+
+@media (max-width: 850px) {
+    .linkWrapper {
+        display: none;
+    }
+    .authWrapper {
+        display: none;
+    }
+}

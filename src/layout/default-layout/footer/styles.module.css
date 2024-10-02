@@ -27,3 +27,14 @@
 .link:hover {
     text-decoration: underline;
 }
+
+@media (max-width: 850px) {
+    .text {
+        white-space: wrap;
+        text-align: center;
+    }
+    .wrapper {
+        gap: 16px;
+        flex-direction: column;
+    }
+}

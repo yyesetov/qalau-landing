@@ -6,11 +6,11 @@ const IntroSection: React.FC = () => {
   return (
     <div className={styles.wrapper}> 
       <h2 className={styles.title}> 
-        Информационная система <br /> 
+        Информационная система
         по цифровизации строительной отрасли 
       </h2>
       <p className={styles.description}> 
-        Наша система позволяет автоматизировать процессы строительства <br />
+        Наша система позволяет автоматизировать процессы строительства 
         для эффективного управления проектами
       </p>
       <InformationBlocks />
