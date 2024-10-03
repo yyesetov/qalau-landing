@@ -6,7 +6,7 @@
 }
 .block {
     padding: 24px;
-    height: 400px;
+    height: 350px;
     width: calc(25% - 18px);
 
     display: flex;
@@ -17,8 +17,8 @@
     background: var(--block-secondary);
 }
 .image {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
 }
 .content {
     gap: 16px;
