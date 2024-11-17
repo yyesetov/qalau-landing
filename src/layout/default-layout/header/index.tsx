@@ -1,16 +1,26 @@
 'use client';
 
-import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import React, { useEffect } from 'react';
+
+import clsx from 'classnames';
+import Cookies from 'js-cookie'
+
 import styles from './styles.module.css';
 import BrandIcon from '@/assets/brand-logo.svg';
-import Image from 'next/image';
-import Link from 'next/link';
-import clsx from 'classnames';
+import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
+
 
 const Header: React.FC = () => {
   const [toggle, setToggle] = React.useState(false);
 
   const onToggle = () => setToggle((prev) => !prev);
+
+  useEffect(() => {
+    console.log(Cookies.get(ACCESS_TOKEN_KEY));
+    console.log(Cookies.get(REFRESH_TOKEN_KEY));
+  },[]);
 
   return (
     <header className={styles.wrapper}>
