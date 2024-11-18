@@ -5,21 +5,38 @@ import Image from 'next/image';
 import React, { useEffect } from 'react';
 
 import clsx from 'classnames';
-import Cookies from 'js-cookie'
+import Cookies from 'js-cookie';
 
 import styles from './styles.module.css';
 import BrandIcon from '@/assets/brand-logo.svg';
+import { isTokenExpired } from '@/utils';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 
 
 const Header: React.FC = () => {
   const [toggle, setToggle] = React.useState(false);
+  const [isAuth,setIsAuth] = React.useState(false);
 
   const onToggle = () => setToggle((prev) => !prev);
 
   useEffect(() => {
-    console.log(Cookies.get(ACCESS_TOKEN_KEY));
-    console.log(Cookies.get(REFRESH_TOKEN_KEY));
+    const initApp = () => {
+      try{
+        const accessToken = Cookies.get(ACCESS_TOKEN_KEY);
+        const refreshToken = Cookies.get(REFRESH_TOKEN_KEY);
+    
+        const accessTokenExpired = isTokenExpired(accessToken ?? '');
+        const refreshTokenExpired = isTokenExpired(refreshToken ?? '');
+  
+        setIsAuth(!(accessTokenExpired || refreshTokenExpired));
+      }catch(e) {
+        console.log(e);
+        setIsAuth(false);
+      } 
+    };
+
+    initApp();
+    
   },[]);
 
   return (
@@ -40,18 +57,24 @@ const Header: React.FC = () => {
       </div>
 
       <div className={styles.authWrapper}>
-        <Link 
-          target='_blank'
-          href='https://app.e-qalau.kz/auth/sign-up' 
-          className={clsx(styles.link, styles.authLink)}> 
-          Зарегистрироваться 
-        </Link>
-        <Link 
-          target='_blank'
-          href='https://app.e-qalau.kz/auth/sign-in' 
-          className={clsx(styles.link, styles.authLink)}> 
-          Войти 
-        </Link>
+        {isAuth 
+          ? <Link 
+            href='https://app.e-qalau.kz/app/projects' 
+            className={clsx(styles.link, styles.authLink)}>
+              Личный кабинет
+          </Link>
+          :<React.Fragment> 
+            <Link 
+              href='https://app.e-qalau.kz/auth/sign-up' 
+              className={clsx(styles.link, styles.authLink)}> 
+                Зарегистрироваться 
+            </Link>
+            <Link 
+              href='https://app.e-qalau.kz/auth/sign-in' 
+              className={clsx(styles.link, styles.authLink)}> 
+                Войти 
+            </Link>
+          </React.Fragment>}
       </div>
 
       {toggle && (
