@@ -59,7 +59,7 @@ const Header: React.FC = () => {
       <div className={styles.authWrapper}>
         {isAuth 
           ? <Link 
-            href='https://app.e-qalau.kz/app/projects' 
+            href='https://app.e-qalau.kz/app/project' 
             className={clsx(styles.link, styles.authLink)}>
               Личный кабинет
           </Link>
