@@ -14,6 +14,8 @@ import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 
 
 const Header: React.FC = () => {
+  const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
   const [toggle, setToggle] = React.useState(false);
   const [isAuth,setIsAuth] = React.useState(false);
 
@@ -39,6 +41,7 @@ const Header: React.FC = () => {
     
   },[]);
 
+
   return (
     <header className={styles.wrapper}>
       
@@ -59,18 +62,18 @@ const Header: React.FC = () => {
       <div className={styles.authWrapper}>
         {isAuth 
           ? <Link 
-            href='https://app.e-qalau.kz/app/project' 
+            href={`${BASE_URL}/app/project`} 
             className={clsx(styles.link, styles.authLink)}>
               Личный кабинет
           </Link>
           :<React.Fragment> 
             <Link 
-              href='https://app.e-qalau.kz/auth/sign-up' 
+              href={`${BASE_URL}/auth/sign-up`}
               className={clsx(styles.link, styles.authLink)}> 
                 Зарегистрироваться 
             </Link>
             <Link 
-              href='https://app.e-qalau.kz/auth/sign-in' 
+              href={`${BASE_URL}/auth/sign-in`}
               className={clsx(styles.link, styles.authLink)}> 
                 Войти 
             </Link>
@@ -92,13 +95,13 @@ const Header: React.FC = () => {
             </Link>
             <Link 
               target='_blank'
-              href='https://app.e-qalau.kz/auth/sign-up' 
+              href={`${BASE_URL}/auth/sign-up`}
               className={clsx(styles.link, styles.navLink)}> 
               Зарегистрироваться 
             </Link>
             <Link 
               target='_blank'
-              href='https://app.e-qalau.kz/auth/sign-in' 
+              href={`${BASE_URL}/auth/sign-in`}
               className={clsx(styles.link, styles.navLink)}> 
               Войти 
             </Link>
