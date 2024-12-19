@@ -18,6 +18,36 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+     
+
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-11491619648');
+            `,
+          }}
+        />
+        {/* Event snippet for Просмотр страницы conversion page */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              gtag('event', 'conversion', {
+                  'send_to': AW-11491619648/Arq_CM3wlvkZEMDm0Ocq',
+                  'value': 1.0,
+                  'currency': 'USD'
+              });
+            `,
+          }}
+        />
+      </head>
       <body className={onest.className}>
         <DefaultLayout>
           {children}
