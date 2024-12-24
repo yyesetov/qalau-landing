@@ -14,7 +14,7 @@ import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 
 
 const Header: React.FC = () => {
-  const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+  const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
 
   const [toggle, setToggle] = React.useState(false);
   const [isAuth,setIsAuth] = React.useState(false);
