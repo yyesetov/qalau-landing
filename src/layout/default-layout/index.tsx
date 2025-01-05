@@ -12,6 +12,9 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   const { children } = props;
 
   const initAmplitude = () => {
+    if (process.env.NODE_ENV !== 'production'){
+      return ;
+    }
     amplitude.init(
       process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY as string,
       undefined,
