@@ -1,11 +1,32 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 import { DefaultLayoutProps } from './types';
 import styles from './styles.module.css';
 import Header from './header';
 import Footer from './footer';
 
+import * as amplitude from '@amplitude/analytics-browser';
+
 const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   const { children } = props;
+
+  const initAmplitude = () => {
+    amplitude.init(
+      process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY as string,
+      undefined,
+      {
+        defaultTracking:{
+          pageViews: true,
+          sessions: true
+        }
+      });
+  };
+
+  useEffect(() => {
+    initAmplitude();
+  },[]);
+
   return (
     <div className={styles.wrapper}>
       <Header />
