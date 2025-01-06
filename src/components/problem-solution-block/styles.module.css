@@ -1,0 +1,20 @@
+
+.wrapper {
+    position: relative;
+    background: var(--background-primary);
+    min-height: 712px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    background: linear-gradient(to bottom, #AE8600 100%, #AE8600 0%);
+    opacity: 0.48;
+    mix-blend-mode: screen;
+    
+}

@@ -8,7 +8,7 @@ const InformationSponsors: React.FC = () => {
     <div className={styles.wrapper}>
       {SPONSORS.map((sponsor) => (
         <div key={sponsor.id} className={styles.sponsor}>
-          <Image src={sponsor.image} alt={sponsor.title} />
+          <Image src={sponsor.image} alt={sponsor.title}  />
           <div className={styles.title}> {sponsor.title} </div>
         </div>
       ))}

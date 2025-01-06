@@ -17,7 +17,7 @@ const Header: React.FC = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
 
   const [toggle, setToggle] = React.useState(false);
-  const [isAuth,setIsAuth] = React.useState(false);
+  const [isAuth ,setIsAuth] = React.useState(false);
 
   const onToggle = () => setToggle((prev) => !prev);
 
@@ -44,12 +44,14 @@ const Header: React.FC = () => {
 
   return (
     <header className={styles.wrapper}>
-      
+      <Image src={BrandIcon} alt='Brand Icon' />
       <div className={styles.logoWrapper}>
-        <Image src={BrandIcon} alt='Brand Icon' />
         <div className={styles.linkWrapper}>
-          <div className={clsx(styles.link, styles.navLink)}> О сервисе </div>
-          <div className={clsx(styles.link, styles.navLink)}> Связаться с нами </div>
+          <div className={clsx(styles.link, styles.navLink)}> Проблемы – Решения </div>
+          <div className={clsx(styles.link, styles.navLink)}> Факторинг </div>
+          <div className={clsx(styles.link, styles.navLink)}>О нас</div>
+          <div className={clsx(styles.link, styles.navLink)}>Вопрос – Ответ</div>
+          <div className={clsx(styles.link, styles.navLink)}>Партнеры</div>  
         </div>
       </div>
 
@@ -60,24 +62,22 @@ const Header: React.FC = () => {
       </div>
 
       <div className={styles.authWrapper}>
-        {isAuth 
-          ? <Link 
-            href={`${BASE_URL}/app/project`} 
-            className={clsx(styles.link, styles.authLink)}>
-              Личный кабинет
+
+       
+        <React.Fragment> 
+          <Link 
+            href={`${BASE_URL}`}
+            className={clsx(styles.link, styles.authLink)}> 
+                Каз
           </Link>
-          :<React.Fragment> 
-            <Link 
-              href={`${BASE_URL}/auth/sign-up`}
-              className={clsx(styles.link, styles.authLink)}> 
-                Зарегистрироваться 
-            </Link>
-            <Link 
-              href={`${BASE_URL}/auth/sign-in`}
-              className={clsx(styles.link, styles.authLink)}> 
-                Войти 
-            </Link>
-          </React.Fragment>}
+          <Link 
+            href={`${BASE_URL}`}
+            className={clsx(styles.link, styles.authLink,styles.activeLink)}> 
+                Рус 
+          </Link>
+        </React.Fragment>
+
+        <button className={styles.authBtn}>{isAuth ?  "Личный кабинет" : "Войти"}</button>
       </div>
 
       {toggle && (
