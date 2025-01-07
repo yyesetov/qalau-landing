@@ -29,6 +29,7 @@ a {
     --background-primary: #222325;
     --background-secondary: #F4F4F4;
     --background-error: #C13E2C;
+    --bg-green:#55AA72;
 
     /* breakpoints */
     --xs: 0px;

@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styles.module.css';
-import { InformationBlocks,  ProblemSolutionBlock } from '@/components';
+import { FactoringBlock, InformationBlocks,  ProblemSolutionBlock } from '@/components';
 
 
 const WelcomePage: React.FC = () => {
@@ -9,7 +9,7 @@ const WelcomePage: React.FC = () => {
       <div className={styles.content}>
         <InformationBlocks />
         <ProblemSolutionBlock />
-       
+        <FactoringBlock />
       </div>
       
     </div>
