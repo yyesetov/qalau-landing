@@ -14,7 +14,7 @@ RUN npm install --production --no-optional && \
 COPY . .
 
 # Build the Next.js application
-RUN npm run build && \
+RUN npm run build:dev && \
     chmod -R go-rwx /app/.next
 
 # Export the Next.js static files
