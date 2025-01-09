@@ -21,6 +21,7 @@ a {
     --brand-primary: #F3C52C;
     --text-primary: #222325;
     --text-secondary: #818181;
+    --text-lightgrey:#EDEDED;
 
     --block-primary: #ECF5FB;
     --block-secondary: #7F889A;
@@ -31,6 +32,7 @@ a {
     --background-error: #C13E2C;
     --bg-green:#55AA72;
     --bg-gold:#AE8600;
+    --bg-gray: #DCDCDD;
 
     /* breakpoints */
     --xs: 0px;

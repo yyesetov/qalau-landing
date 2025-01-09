@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styles.module.css';
-import { AaboutUsBlock, FactoringBlock, InformationBlocks,  ProblemSolutionBlock } from '@/components';
+import { AaboutUsBlock, FactoringBlock, FAQBlock, InformationBlocks,  PartnersBlock,  ProblemSolutionBlock } from '@/components';
 
 
 const WelcomePage: React.FC = () => {
@@ -11,6 +11,8 @@ const WelcomePage: React.FC = () => {
         <ProblemSolutionBlock />
         <FactoringBlock />
         <AaboutUsBlock />
+        <FAQBlock /> 
+        <PartnersBlock />
       </div>
       
     </div>

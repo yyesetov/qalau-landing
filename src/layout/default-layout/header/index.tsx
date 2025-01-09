@@ -11,15 +11,22 @@ import styles from './styles.module.css';
 import BrandIcon from '@/assets/brand-logo.svg';
 import { isTokenExpired } from '@/utils';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
+import { useRouter } from 'next/navigation';
 
 
 const Header: React.FC = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
 
-  const [toggle, setToggle] = React.useState(false);
+  const router = useRouter();
   const [isAuth ,setIsAuth] = React.useState(false);
 
-  const onToggle = () => setToggle((prev) => !prev);
+
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    element?.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+
+  const redirectToApp = () => router.push(`${BASE_URL}/a`);
 
   useEffect(() => {
     const initApp = () => {
@@ -47,19 +54,25 @@ const Header: React.FC = () => {
       <Image src={BrandIcon} alt='Brand Icon' />
       <div className={styles.logoWrapper}>
         <div className={styles.linkWrapper}>
-          <div className={clsx(styles.link, styles.navLink)}> Проблемы – Решения </div>
-          <div className={clsx(styles.link, styles.navLink)}> Факторинг </div>
-          <div className={clsx(styles.link, styles.navLink)}>О нас</div>
-          <div className={clsx(styles.link, styles.navLink)}>Вопрос – Ответ</div>
-          <div className={clsx(styles.link, styles.navLink)}>Партнеры</div>  
+          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('problem-solution')}> 
+            Проблемы – Решения 
+          </div>
+          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("factoring")}> 
+            Факторинг 
+          </div>
+          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("about-us")}>
+            О нас
+          </div>
+          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('faq')}>
+            Вопрос – Ответ
+          </div>
+          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('partners')}>
+            Партнеры
+          </div>  
         </div>
       </div>
 
-      <div className={styles.menuToggle} onClick={onToggle}>
-        <div className={styles.hamburger}></div>
-        <div className={styles.hamburger}></div>
-        <div className={styles.hamburger}></div>
-      </div>
+   
 
       <div className={styles.authWrapper}>
 
@@ -73,41 +86,15 @@ const Header: React.FC = () => {
           <Link 
             href={`${BASE_URL}`}
             className={clsx(styles.link, styles.authLink,styles.activeLink)}> 
-                Рус 
+              Рус 
           </Link>
         </React.Fragment>
 
-        <button className={styles.authBtn}>{isAuth ?  "Личный кабинет" : "Войти"}</button>
+        
+        <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  "Личный кабинет" : "Войти"}</button>
       </div>
 
-      {toggle && (
-        <div className={styles.mobileMenu}>
-          <div className={styles.mobileLinkWrapper}>
-            <Link  
-              href='/' 
-              className={clsx(styles.link, styles.navLink)}> 
-              О сервисе 
-            </Link>
-            <Link 
-              href='/' 
-              className={clsx(styles.link, styles.navLink)}> 
-              Связаться с нами 
-            </Link>
-            <Link 
-              target='_blank'
-              href={`${BASE_URL}/auth/sign-up`}
-              className={clsx(styles.link, styles.navLink)}> 
-              Зарегистрироваться 
-            </Link>
-            <Link 
-              target='_blank'
-              href={`${BASE_URL}/auth/sign-in`}
-              className={clsx(styles.link, styles.navLink)}> 
-              Войти 
-            </Link>
-          </div>
-        </div>
-      )}
+      
     </header>
   );
 };

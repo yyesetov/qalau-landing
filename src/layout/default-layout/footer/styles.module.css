@@ -1,11 +1,10 @@
 .wrapper {
-    padding: 16px 24px;
+    padding: 30px 24px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    background-color: var(--background-secondary);
 }
 
 .text {
@@ -16,7 +15,7 @@
 }
 
 .linkWrapper {
-    gap: 24px;
+    gap: 15px;
     display: flex;
     align-items: center;
 }
@@ -26,6 +25,22 @@
 }
 .link:hover {
     text-decoration: underline;
+}
+
+.messanger {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.whatsapp {
+    background: #50CD5E;
+}
+.telegram {
+    background: #2CA5E0;
 }
 
 /* --md */

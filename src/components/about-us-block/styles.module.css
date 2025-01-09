@@ -1,30 +1,22 @@
 
 
 .wrapper {
+    overflow: hidden;
     width: 100%;
     border-radius: 24px;
     display: flex;
     background-color: var(--background-primary);
     padding: 64px 0;
+    position: relative;
 }
 .contentLeft {
     padding-left: 56px;
-    flex: 2 0 calc(100% * (2/7));
+    flex: 4 0 calc(100% * (4/10));
     display: flex;
     flex-direction: column;
     gap: 40px;
 }
 
-.contentRight {
-    flex: 5 0 calc(100% * (5/7));
-    display: flex;
-    justify-content: end;
-
-    background-color: var(--bg-gold);
-    filter: blur(400px);
-    border-radius: 50%;
-    position: relative;
-}
 
 .title {
     font-size: 44px;
@@ -43,10 +35,57 @@
     gap: 20px;
 }
 
-.imgWrapper {
-    width: 100%;
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 10000;
+
+.contentRight {
+    flex: 6 0 calc(100% * (6/7));
+    position: relative;
+   
 }
+
+.bluredBg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 640px;
+    height: 640px;
+    background-color: var(--bg-gold);
+    filter: blur(300px);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.image {
+    position: relative; 
+    z-index: 2; 
+    right: -4%;
+    height: auto; 
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Creates two equal-width columns */
+    gap: 10px; 
+}
+
+.statistic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.statTitle {
+    font-size: 44px;
+    line-height: 56px;
+    font-weight: 500;
+    color: var(--bg-gold);
+    word-wrap:unset;
+}
+
+.statSubtitle {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--text-lightgrey);
+}
+
+

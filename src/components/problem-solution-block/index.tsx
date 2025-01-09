@@ -6,7 +6,7 @@ import styles from './styles.module.css';
 const ProblemSolutionBlock = () => {
 
   return (
-    <div className={styles.wrapper}>
+    <div id='problem-solution' className={styles.wrapper}>
 
       <div className={styles.container}>
         <div className={styles.title}>Проблема — Решение</div>

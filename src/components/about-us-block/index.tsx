@@ -3,11 +3,12 @@ import Image from 'next/image';
 import styles from './styles.module.css';
 
 import EqAdminImg from "@/assets/about-us/eq-admin.png";
+import { STATISTICS } from './data';
 
 const AboutUsBlock = () => {
 
   return (
-    <div className={styles.wrapper}>
+    <div id='about-us' className={styles.wrapper}>
       <div className={styles.contentLeft}>
         <div className={styles.title}>О нас</div>
         <div className={styles.description}>
@@ -19,11 +20,23 @@ const AboutUsBlock = () => {
           Система объединяет передовые инструменты для планирования, мониторинга, контроля качества и аналитики.
           </div>
         </div>
+
+        <div className={styles.statistics}>
+    
+          {STATISTICS.map(item => (
+            <div key={item.id} className={styles.statistic}>
+              <div className={styles.statTitle}>{item.title}</div>
+              <div className={styles.statSubtitle}>{item.subtitle}</div>
+            </div>
+          ))}
+      
+        </div>
       </div>
       <div className={styles.contentRight}>
-        <div className={styles.imgWrapper}>
-          <Image src={EqAdminImg} alt='eq-admin' fill />
+        <div className={styles.bluredBg}>
+          
         </div>
+        <Image src={EqAdminImg} alt='eq-admin' className={styles.image} height={600}/>
       </div>
     </div>
   );

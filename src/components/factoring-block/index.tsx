@@ -9,6 +9,7 @@ import FactoringBgImg from '@/assets/factoring/factoring-bg.png';
 const FactoringBlock = () => {
   return(
     <div 
+      id='factoring'
       className={styles.wrapper} 
       style={{
         backgroundImage: `url(${FactoringBgImg.src})`,
