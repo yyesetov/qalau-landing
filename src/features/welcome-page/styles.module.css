@@ -14,7 +14,7 @@
 
 .content {
     margin: 10px 0;
-    gap: 84px;
+    gap: 30px;
     display: flex;
     flex-direction: column;
 }
