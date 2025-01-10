@@ -31,7 +31,7 @@ RUN apk add --no-cache --update bash curl && \
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 # Copy the built application to Nginx's default serving directory
-COPY --from=builder /app/out /usr/share/nginx/html
+COPY --from=builder /app/.next /usr/share/nginx/html/.next
 
 # Copy and secure the Nginx configuration file
 COPY nginx.conf /etc/nginx/conf.d/default.conf
