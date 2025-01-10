@@ -1,0 +1,29 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  before_script:
+    - if command -v apk >/dev/null; then
+      apk --no-cache add openssh-client;
+      elif command -v apt-get >/dev/null; then
+      apt-get update && apt-get install -y openssh-client;
+      elif command -v yum >/dev/null; then
+      yum install -y openssh-clients;
+      else
+      echo "No compatible package manager found." && exit 1;
+      fi
+    - command -v ssh-agent >/dev/null || { echo "ssh-agent not found" && exit 1; }
+    - eval $(ssh-agent -s)
+    - mkdir -p .ssh
+    - chmod 700 .ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > .ssh/id_rsa
+    - chmod 600 .ssh/id_rsa
+    - ssh-add .ssh/id_rsa
+    - touch .ssh/known_hosts
+    - ssh-keyscan -H 92.38.48.234 >> .ssh/known_hosts
+  script:
+    - export HOME=$PWD
+    - ssh -o UserKnownHostsFile=$HOME/.ssh/known_hosts root@92.38.48.234 "~/deploy_landing.sh"
+  only:
+    - main
