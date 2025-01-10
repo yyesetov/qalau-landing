@@ -1,0 +1,82 @@
+
+.wrapper {
+    position: relative;
+    background: var(--background-primary);
+    height: 712px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+   
+    z-index: 1;
+}
+
+.wrapper::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(174, 134, 0, 1) 0%, rgba(174, 134, 0, 0) 100%);
+    pointer-events: none; /* Ensure the overlay doesn’t block interactions */
+    opacity: 0.48;
+    z-index: 0;
+    
+}
+
+.container {
+    padding: 64px 56px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background: inherit; */
+    color: #fff;
+    z-index: 1000;
+}
+
+.content {
+    margin-top: 70px;
+}
+
+.line {
+    margin: 44px 0;
+    border: none;
+    height: 0.5px;
+    background-color: #DCDCDD;
+}
+
+.title {
+ color: var( --background-default);
+ font-size: 44px;
+ text-align: center;
+ line-height: 56px;
+ font-weight: 500;   
+ mix-blend-mode:hard-light;
+}
+
+.contentTop {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 25px;
+}
+
+.contentBottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 25px;
+}
+
+.contentItem {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.contentTitle {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--text-default);
+    font-weight: 400;
+}

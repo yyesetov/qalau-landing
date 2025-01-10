@@ -13,8 +13,8 @@
 }
 
 .content {
-    margin: 64px 0;
-    gap: 84px;
+    margin: 10px 0;
+    gap: 30px;
     display: flex;
     flex-direction: column;
 }

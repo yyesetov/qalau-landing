@@ -1,16 +1,26 @@
 import React from 'react';
+import Image from 'next/image';
+
+import clsx from 'classnames';
 import styles from './styles.module.css';
+
+import WhatsApp from '@/assets/contacts/whatsapp.png';
+import Telegram from '@/assets/contacts/telegram.png';
 
 const Footer: React.FC = () => {
   return (
     <footer className={styles.wrapper}>
       <div className={styles.text}> 
-        Информационная система по цифровизации строительной отрасли eQalau.kz 
+      © Информационная система по цифровизации строительной отрасли eQalau.kz 
       </div>
       <div className={styles.linkWrapper}>
-        <div className={`${styles.text} ${styles.link}`}> О системе </div>
-        <div className={`${styles.text} ${styles.link}`}> Помощь </div>
-        <div className={`${styles.text} ${styles.link}`}> Контакты </div>
+        <div className={`${styles.text} ${styles.link}`}> Написать нам </div>
+        <div className={clsx(styles.whatsapp,styles.messanger)}> 
+          <Image src={WhatsApp} alt='whatsapp' width={20} height={20}/>
+        </div> 
+        <div className={clsx(styles.telegram,styles.messanger)}>
+          <Image src={Telegram} alt='telegram' width={20} height={20}/>
+        </div>
       </div>
     </footer>
   );

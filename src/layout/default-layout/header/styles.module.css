@@ -32,11 +32,20 @@
     display: flex;
     align-items: center;
 }
+
+.authBtn {
+    background-color: var(--brand-primary);
+}
+
 .authLink {
     padding: 8px;
     cursor: pointer;
+    color: var(--block-secondary);
+}
+.activeLink {
     border-bottom: 2px solid;
     border-color: var(--brand-primary);
+    color: var( --text-primary);
 }
 
 .menuToggle {

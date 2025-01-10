@@ -19,9 +19,9 @@ a {
 :root {
     /* colors */
     --brand-primary: #F3C52C;
-
     --text-primary: #222325;
     --text-secondary: #818181;
+    --text-lightgrey:#EDEDED;
 
     --block-primary: #ECF5FB;
     --block-secondary: #7F889A;
@@ -29,10 +29,21 @@ a {
     --background-default: #FFFFFF;
     --background-primary: #222325;
     --background-secondary: #F4F4F4;
+    --background-error: #C13E2C;
+    --bg-green:#55AA72;
+    --bg-gold:#AE8600;
+    --bg-gray: #DCDCDD;
 
     /* breakpoints */
     --xs: 0px;
     --sm: 600px;
     --md: 900px;
     --lg: 1100px;
+}
+
+button {
+    padding: 12px 16px;
+    outline: none;
+    border-radius: 8px;
+    border: none;
 }
