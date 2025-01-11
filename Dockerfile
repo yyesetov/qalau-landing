@@ -3,16 +3,19 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Install only production dependencies
+# Copy package files and install dependencies
 COPY package*.json ./
-RUN npm install --production
+RUN npm install
 
-# Copy application files
+# Copy all files, including non-ignored ones
 COPY . .
 
-# Build the Next.js application
-RUN npm run build
+# Debugging: Check files in the container
+RUN ls -la /app
+RUN ls -la /app/src
 
+# Build the application
+RUN npm run build
 # Stage 2: Create a minimal production image
 FROM node:18-alpine
 
