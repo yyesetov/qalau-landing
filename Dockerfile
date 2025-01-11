@@ -3,20 +3,36 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
+# Install only production dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm install --production
 
+# Copy application files
 COPY . .
+
+# Build the Next.js application
 RUN npm run build
-RUN npm run export
 
-# Stage 2: Serve with Nginx
-FROM nginx:stable-alpine
+# Stage 2: Create a minimal production image
+FROM node:18-alpine
 
-RUN rm /etc/nginx/conf.d/default.conf
+WORKDIR /app
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder /app/out /usr/share/nginx/html
+# Copy the standalone output
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
 
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# Create a non-root user for security
+RUN adduser -D eqalau
+USER eqalau
+
+# Expose the application port
+EXPOSE 3000
+
+# Add health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:3000/ || exit 1
+
+# Start the application
+CMD ["node", "server.js"]
