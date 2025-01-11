@@ -16,6 +16,7 @@ RUN ls -la /app/src
 
 # Build the application
 RUN npm run build
+
 # Stage 2: Create a minimal production image
 FROM node:18-alpine
 
@@ -24,7 +25,9 @@ WORKDIR /app
 # Copy the standalone output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
+
+# Handle the public directory
+RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
 
 # Create a non-root user for security
 RUN adduser -D eqalau
