@@ -1,5 +1,5 @@
 # Stage 1: Build the Next.js application
-FROM node:18-alpine AS builder
+FROM node:19.5.0-alpine
 
 # Set the working directory
 WORKDIR /app
