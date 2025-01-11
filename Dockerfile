@@ -27,7 +27,7 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
 # Handle the public directory
-RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
+# RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
 
 # Create a non-root user for security
 RUN adduser -D eqalau
