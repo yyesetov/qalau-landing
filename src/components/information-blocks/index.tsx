@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { INFOS } from './data';
 import styles from './styles.module.css';
 import ArrowRight from '@/assets/arrow-right.png';
-import mobileEq from '@/assets/information-blocks/mobile-eqalau.png';
 import Link from 'next/link';
 
 
@@ -36,7 +35,7 @@ const InformationBlocks: React.FC = () => {
       </div>
 
       <div className={styles.banner}>
-        <Image src={mobileEq} alt='banner'  />
+        <Image src={'/information-blocks/mobile-eqalau.png'} alt='banner' width={445} height={700}  />
       </div>
     </div>
   );
