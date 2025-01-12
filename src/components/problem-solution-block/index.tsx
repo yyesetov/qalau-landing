@@ -15,7 +15,7 @@ const ProblemSolutionBlock = () => {
           <div className={styles.contentTop}>
             {PROBLEMS.map(item => (
               <div key={item.id} className={styles.contentItem}>
-                <Image src={item.icon} alt={`icon-${item.id}`} />
+                <Image src={item.icon} alt={`icon-${item.id}`} width={64} height={64}/>
                 <div className={styles.contentTitle}>
                   {item.title}
                 </div>
