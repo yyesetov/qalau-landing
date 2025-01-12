@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 
 import styles from './styles.module.css';
@@ -6,7 +7,12 @@ import CheckImg from '@/assets/factoring/check.png';
 import ShieldImg from '@/assets/factoring/shield.png';
 import BuildindImg from '@/assets/factoring/building.png';
 import FactoringBgImg from '@/assets/factoring/factoring-bg.png';
+import { useDeviceType } from '@/hooks/useDeviceType';
 const FactoringBlock = () => {
+
+  const isMobile = useDeviceType();
+
+  if(isMobile) return <div>gel</div>;
   return(
     <div 
       id='factoring'

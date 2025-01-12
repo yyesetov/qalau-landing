@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import React, { useEffect } from 'react';
 
@@ -12,12 +11,17 @@ import BrandIcon from '@/assets/brand-logo.svg';
 import { isTokenExpired } from '@/utils';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { setUserLocale } from '@/service/locale';
+import { LOCALE_KEY } from '@/i18n/config';
 
 
 const Header: React.FC = () => {
+  const CURR_LOCALE = Cookies.get(LOCALE_KEY) || 'ru';
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
 
   const router = useRouter();
+  const t = useTranslations("Header");
   const [isAuth ,setIsAuth] = React.useState(false);
 
 
@@ -26,7 +30,15 @@ const Header: React.FC = () => {
     element?.scrollIntoView({behavior:"smooth",block:"start"});
   };
 
-  const redirectToApp = () => router.push(`${BASE_URL}/a`);
+  const redirectToApp = () => router.push(`${BASE_URL}/app`);
+
+  const onSelectKaz = () => {
+    setUserLocale('kk');
+  };
+
+  const onSelectRu =() => {
+    setUserLocale('ru');
+  };
 
   useEffect(() => {
     const initApp = () => {
@@ -55,19 +67,19 @@ const Header: React.FC = () => {
       <div className={styles.logoWrapper}>
         <div className={styles.linkWrapper}>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('problem-solution')}> 
-            Проблемы – Решения 
+            {t("problem-solution")}
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("factoring")}> 
-            Факторинг 
+            {t("factoring")} 
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("about-us")}>
-            О нас
+            {t("about-us")} 
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('faq')}>
-            Вопрос – Ответ
+            {t("faq")}
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('partners')}>
-            Партнеры
+            {t("partners")}
           </div>  
         </div>
       </div>
@@ -78,20 +90,20 @@ const Header: React.FC = () => {
 
        
         <React.Fragment> 
-          <Link 
-            href={`${BASE_URL}`}
-            className={clsx(styles.link, styles.authLink)}> 
+          <div 
+            onClick={onSelectKaz}
+            className={clsx(styles.link, styles.authLink,CURR_LOCALE === 'kk' && styles.activeLink)}> 
                 Каз
-          </Link>
-          <Link 
-            href={`${BASE_URL}`}
-            className={clsx(styles.link, styles.authLink,styles.activeLink)}> 
+          </div>
+          <div 
+            onClick={onSelectRu}
+            className={clsx(styles.link, styles.authLink,CURR_LOCALE === 'ru' && styles.activeLink)}> 
               Рус 
-          </Link>
+          </div>
         </React.Fragment>
 
         
-        <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  "Личный кабинет" : "Войти"}</button>
+        <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  t("app") : t("login")}</button>
       </div>
 
       

@@ -47,7 +47,12 @@
 /* --sm */
 @media (max-width: 600px) {
     .wrapper {
-        padding: 8px 16px;
+        padding:0px;
+    
+    }
+    .content {
+
+        gap: 0;
     }
     .title {
         font-size: 28px;

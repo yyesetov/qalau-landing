@@ -4,11 +4,10 @@
   "private": true,
   "scripts": {
     "start": "next start",
-    "build": "next build", 
-    "build:prod":"NODE_ENV=production next build",
-
+    "build": "next build",
+    "build:prod": "NODE_ENV=production next build",
     "dev": "next dev",
-    "build:dev":"NODE_ENV=development next build",
+    "build:dev": "NODE_ENV=development next build",
     "lint": "next lint",
     "export": "next export"
   },
@@ -19,6 +18,7 @@
     "js-cookie": "^3.0.5",
     "jwt-decode": "^4.0.0",
     "next": "14.2.13",
+    "next-intl": "^3.26.3",
     "react": "^18",
     "react-dom": "^18",
     "sharp": "^0.33.5"

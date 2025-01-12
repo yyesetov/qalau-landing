@@ -2,6 +2,8 @@ import { Onest } from 'next/font/google';
 import { DefaultLayout } from "@/layout";
 import type { Metadata } from "next";
 import '../styles/globals.css';
+import { getLocale, getMessages } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
 
 const onest = Onest({ subsets: ['latin', 'cyrillic'] });
 
@@ -11,16 +13,19 @@ export const metadata: Metadata = {
   description: "Информационная система по цифровизации строительной отрасли",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
      
-
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}`}
@@ -49,9 +54,11 @@ export default function RootLayout({
         />
       </head>
       <body className={onest.className}>
-        <DefaultLayout>
-          {children}
-        </DefaultLayout>
+        <NextIntlClientProvider messages={messages}>
+          <DefaultLayout>
+            {children}
+          </DefaultLayout>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

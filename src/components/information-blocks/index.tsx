@@ -1,23 +1,45 @@
+'use client';
+import Link from 'next/link';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import { INFOS } from './data';
 import styles from './styles.module.css';
 import ArrowRight from '@/assets/arrow-right.png';
-import Link from 'next/link';
+import EqMobile from "@/assets/information-blocks/mobile-eqalau.png";
+import { useDeviceType } from '@/hooks/useDeviceType';
+import InformationBlocksMobile from './mobile';
+
 
 
 const InformationBlocks: React.FC = () => {
+  const isMobile = useDeviceType();
+  const t = useTranslations("InformationBlocks");
+
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
+
+  const INFOS = [
+    {id: 1, title: t("item1")},
+    {id: 2, title: t("item2")},
+    {id: 3, title: t("item3")},
+    {id: 4, title: t("item4")},
+    {id: 5, title: t("item5")},
+    {id: 6, title: t("item6")},
+  ];
+
+  console.log(isMobile);
+  
+
+  if(isMobile) {
+    return <InformationBlocksMobile />;
+  }
+
   return (
     <div className={styles.wrapper}>
 
       <div className={styles.mainInfo}>
         <div className={styles.container}>
           <div className={styles.title}>
-          eQalau — цифровая платформа
-          нового поколения для управления
-          строительными проектами
-          и документооборотом.
+            {t("title")}
           </div>
 
           <div className={styles.infoList}>
@@ -29,13 +51,13 @@ const InformationBlocks: React.FC = () => {
             ))}
           </div>
           <Link href={`${BASE_URL}/auth/sign-up`}>
-            <button className={styles.btn} >Зарегистрироваться</button>
+            <button className={styles.btn} >{t("register")}</button>
           </Link>
         </div>
       </div>
 
       <div className={styles.banner}>
-        <Image src={'/information-blocks/mobile-eqalau.png'} alt='banner' width={445} height={700}  />
+        <Image src={EqMobile} alt='banner'  />
       </div>
     </div>
   );
