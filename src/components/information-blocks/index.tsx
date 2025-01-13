@@ -1,10 +1,10 @@
+import Link from 'next/link';
 import Image from 'next/image';
 
 import { INFOS } from './data';
 import styles from './styles.module.css';
 import ArrowRight from '@/assets/arrow-right.png';
-import Link from 'next/link';
-
+import EqMobile from '@/assets/information-blocks/mobile-eqalau.png';
 
 const InformationBlocks: React.FC = () => {
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
@@ -35,7 +35,7 @@ const InformationBlocks: React.FC = () => {
       </div>
 
       <div className={styles.banner}>
-        <Image src={'/information-blocks/mobile-eqalau.png'} alt='banner' width={445} height={700}  />
+        <Image src={EqMobile} alt='banner' width={445} height={700}  />
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ const FactoringBlock = () => {
               <Image src={BuildindImg} alt='building'/>
               <div style={{position:"absolute",bottom:'-20%',left:"50%",transform:"translate(-50%)",zIndex:1000}}>
                 <div style={{width:'64px',height:"64px",position:"relative"}}>
-                  <Image src={ShieldImg} alt='shield' fill  />
+                  <Image src={ShieldImg} alt='shield' fill priority />
                   <Image src={CheckImg} alt='check' style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)"}}/>
                 </div>
               </div>

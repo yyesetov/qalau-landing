@@ -1,24 +1,27 @@
-
+import Bag from '@/assets/problem-solution/bag.png';
+import Calendar from '@/assets/problem-solution/calendar.png';
+import Chart from '@/assets/problem-solution/chart.png';
+import House from '@/assets/problem-solution/house.png';
 
 export const PROBLEMS = [
   {
     id: 1,
-    icon: '/problem-solution/bag.png',
+    icon: Bag,
     title: "Проблема неэффективного документооборота"
   },
   {
     id: 2,
-    icon: '/problem-solution/calendar.png',
+    icon: Calendar,
     title: "Задержки из-за несоответствий в документации и процессах"
   },
   {
     id: 3,
-    icon: '/problem-solution/chart.png',
+    icon: Chart,
     title: "Отсутствие контроля затрат"
   },
   {
     id: 4,
-    icon: '/problem-solution/house.png',
+    icon: House,
     title: "Отсутствие контроля затрат"
   },
 ];
