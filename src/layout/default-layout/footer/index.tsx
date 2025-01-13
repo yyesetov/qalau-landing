@@ -6,8 +6,14 @@ import styles from './styles.module.css';
 
 import WhatsApp from '@/assets/contacts/whatsapp.png';
 import Telegram from '@/assets/contacts/telegram.png';
+import Link from 'next/link';
+import { PHONE_NUMBER } from '@/config/constants';
 
 const Footer: React.FC = () => {
+ 
+
+
+
   return (
     <footer className={styles.wrapper}>
       <div className={styles.text}> 
@@ -15,12 +21,16 @@ const Footer: React.FC = () => {
       </div>
       <div className={styles.linkWrapper}>
         <div className={`${styles.text} ${styles.link}`}> Написать нам </div>
-        <div className={clsx(styles.whatsapp,styles.messanger)}> 
-          <Image src={WhatsApp} alt='whatsapp' width={20} height={20}/>
-        </div> 
-        <div className={clsx(styles.telegram,styles.messanger)}>
-          <Image src={Telegram} alt='telegram' width={20} height={20}/>
-        </div>
+        <Link href={`https://wa.me/${PHONE_NUMBER}`} target="_blank">
+          <div className={clsx(styles.whatsapp,styles.messanger)} > 
+            <Image src={WhatsApp} alt='whatsapp' width={20} height={20}/>
+          </div> 
+        </Link>
+        <Link href={`https://t.me/${PHONE_NUMBER}`} target="_blank">
+          <div className={clsx(styles.telegram,styles.messanger)} >
+            <Image src={Telegram} alt='telegram' width={20} height={20}/>
+          </div>
+        </Link>
       </div>
     </footer>
   );

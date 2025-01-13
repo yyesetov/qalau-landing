@@ -7,6 +7,8 @@ import Mail from '@/assets/contacts/mail.png';
 import Phone from '@/assets/contacts/call.png';
 import WhatsApp from '@/assets/contacts/whatsapp.png';
 import Telegram from '@/assets/contacts/telegram.png';
+import { EMAIL_ADDRESS, PHONE_NUMBER } from '@/config/constants';
+import Link from 'next/link';
 
 const PartnersBlock = () => {
   return (
@@ -36,28 +38,33 @@ const PartnersBlock = () => {
             </div>
 
             <div className={styles.messangers}>
-              <div className={styles.whatsapp}>
-                <Image src={WhatsApp} alt='whatsapp'/>
-                <div className={styles.whatsappTitle}>Whats app</div>
-              </div>
-
-              <div className={styles.telegram}>
-                <Image src={Telegram} alt='telegram'/>
-                <div className={styles.whatsappTitle}>Telegram</div>
-              </div>
+              <Link href={`https://wa.me/${PHONE_NUMBER}`} target="_blank">
+                <div className={styles.whatsapp}>
+                  <Image src={WhatsApp} alt='whatsapp'/>
+                  <div className={styles.whatsappTitle}>Whats app</div>
+                </div>
+              </Link>
+              <Link href={`https://t.me/${PHONE_NUMBER}`} target="_blank">
+                <div className={styles.telegram}>
+                  <Image src={Telegram} alt='telegram'/>
+                  <div className={styles.whatsappTitle}>Telegram</div>
+                </div>
+              </Link>
             </div>
           </div>
 
           <div className={styles.contactBottom}>
             <div className={styles.mailPhone}>
-              <div className={styles.mpItem}>
-                <Image src={Mail} alt='mail'/>
-                <div className={styles.mpTitle}>salem@e-qalau.kz</div>
-              </div>
+              <Link href={`mailto:${EMAIL_ADDRESS}`} target="_blank">
+                <div className={styles.mpItem}>
+                  <Image src={Mail} alt='mail'/>
+                  <div className={styles.mpTitle}>{EMAIL_ADDRESS}</div>
+                </div>
+              </Link>
               <div style={{background:"#DCDCDD",height:"0.5px",opacity:"16%"}}/>
               <div className={styles.mpItem}>
                 <Image src={Phone} alt='phone'/>
-                <div className={styles.mpTitle}>+7 000 000-0000</div>
+                <div className={styles.mpTitle}>{PHONE_NUMBER}</div>
               </div>
             </div>
 

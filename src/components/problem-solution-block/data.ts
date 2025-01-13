@@ -22,7 +22,7 @@ export const PROBLEMS = [
   {
     id: 4,
     icon: House,
-    title: "Отсутствие контроля затрат"
+    title: "Сложности с доступом к данным вне офиса"
   },
 ];
 

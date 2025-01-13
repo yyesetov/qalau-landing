@@ -26,7 +26,7 @@ const Header: React.FC = () => {
     element?.scrollIntoView({behavior:"smooth",block:"start"});
   };
 
-  const redirectToApp = () => router.push(`${BASE_URL}/a`);
+  const redirectToApp = () => router.push(`${BASE_URL}/auth/sign-in`);
 
   useEffect(() => {
     const initApp = () => {
@@ -72,11 +72,7 @@ const Header: React.FC = () => {
         </div>
       </div>
 
-   
-
       <div className={styles.authWrapper}>
-
-       
         <React.Fragment> 
           <Link 
             href={`${BASE_URL}`}
@@ -89,12 +85,8 @@ const Header: React.FC = () => {
               Рус 
           </Link>
         </React.Fragment>
-
-        
         <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  "Личный кабинет" : "Войти"}</button>
       </div>
-
-      
     </header>
   );
 };
