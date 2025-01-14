@@ -1,3 +1,4 @@
+
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -26,11 +27,9 @@ const InformationBlocks: React.FC = () => {
     {id: 6, title: t("item6")},
   ];
 
-  console.log(isMobile);
-  
 
   if(isMobile) {
-    return <InformationBlocksMobile />;
+    return <InformationBlocksMobile infos={INFOS} />;
   }
 
   return (
@@ -57,7 +56,8 @@ const InformationBlocks: React.FC = () => {
       </div>
 
       <div className={styles.banner}>
-        <Image src={EqMobile} alt='banner'  />
+
+        <Image src={EqMobile} alt='banner' width={445} height={700}  />
       </div>
     </div>
   );

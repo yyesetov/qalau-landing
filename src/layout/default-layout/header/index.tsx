@@ -84,11 +84,7 @@ const Header: React.FC = () => {
         </div>
       </div>
 
-   
-
       <div className={styles.authWrapper}>
-
-       
         <React.Fragment> 
           <div 
             onClick={onSelectKaz}
@@ -105,8 +101,6 @@ const Header: React.FC = () => {
         
         <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  t("app") : t("login")}</button>
       </div>
-
-      
     </header>
   );
 };

@@ -8,11 +8,12 @@ import ShieldImg from '@/assets/factoring/shield.png';
 import BuildindImg from '@/assets/factoring/building.png';
 import FactoringBgImg from '@/assets/factoring/factoring-bg.png';
 import { useDeviceType } from '@/hooks/useDeviceType';
+import FactoringMobileBlock from './mobile';
 const FactoringBlock = () => {
 
   const isMobile = useDeviceType();
 
-  if(isMobile) return <div>gel</div>;
+  if(isMobile) return <FactoringMobileBlock />;
   return(
     <div 
       id='factoring'
@@ -31,7 +32,7 @@ const FactoringBlock = () => {
               <Image src={BuildindImg} alt='building'/>
               <div style={{position:"absolute",bottom:'-20%',left:"50%",transform:"translate(-50%)",zIndex:1000}}>
                 <div style={{width:'64px',height:"64px",position:"relative"}}>
-                  <Image src={ShieldImg} alt='shield' fill  />
+                  <Image src={ShieldImg} alt='shield' fill priority />
                   <Image src={CheckImg} alt='check' style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)"}}/>
                 </div>
               </div>
