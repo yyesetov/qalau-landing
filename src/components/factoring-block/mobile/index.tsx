@@ -25,8 +25,8 @@ const FactoringMobileBlock = () => {
         <div className={styles.buildingWrapper}>
           <div className={styles.buildingContent}>
             <div className={styles.buildingImg}>
-              <Image src={BuildindImg} alt='building' width={68} height={88}/>
-              <div style={{position:"absolute",bottom:'-20%',left:"50%",transform:"translate(-50%)",zIndex:1000}}>
+              <Image src={BuildindImg} alt='building' width={78} height={88}/>
+              <div style={{position:"absolute",bottom:'-30%',left:"50%",transform:"translate(-50%)",zIndex:1000}}>
                 <div style={{width:'48px',height:"48px",position:"relative"}}>
                   <Image src={ShieldImg} alt='shield' fill priority />
                   <Image src={CheckImg} alt='check' style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)"}}/>

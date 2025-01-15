@@ -1,12 +1,18 @@
-
+'use client';
 import Image from 'next/image';
 import styles from './styles.module.css';
 
 import EqAdminImg from "@/assets/about-us/eq-admin.png";
 import { STATISTICS } from './data';
+import { useDeviceType } from '@/hooks/useDeviceType';
+import AboutUsMobileBlock from './mobile';
 
 const AboutUsBlock = () => {
+  const isMobile = useDeviceType();
 
+  if(isMobile) {
+    return <AboutUsMobileBlock />;
+  }
   return (
     <div id='about-us' className={styles.wrapper}>
       <div className={styles.contentLeft}>

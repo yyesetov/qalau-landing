@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 
 import { PARTNERS } from './data';
@@ -8,7 +9,6 @@ import Phone from '@/assets/contacts/call.png';
 import WhatsApp from '@/assets/contacts/whatsapp.png';
 import Telegram from '@/assets/contacts/telegram.png';
 import { EMAIL_ADDRESS, PHONE_NUMBER } from '@/config/constants';
-import Link from 'next/link';
 
 const PartnersBlock = () => {
   return (
@@ -69,10 +69,10 @@ const PartnersBlock = () => {
             </div>
 
             <div className={styles.eqInfo}>
-            ТОО «BuildTech» <br />
-            Товарищество с ограниченной ответственностью «BuildTech»
-            Республика Казахстан, 010000, г.Астана, ул. Керей Жанибек хандар д.5, н.п.49
-            БИН 150740004919
+              ТОО «BuildTech» <br />
+              Товарищество с ограниченной ответственностью «BuildTech»
+              Республика Казахстан, 010000, г.Астана, ул. Керей Жанибек хандар д.5, н.п.49
+              БИН 150740004919
             </div>
           </div>
         </div>

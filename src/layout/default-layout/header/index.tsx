@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { setUserLocale } from '@/service/locale';
 import { LOCALE_KEY } from '@/i18n/config';
+import { LanguageSelect } from './components/lang-select';
 
 
 const Header: React.FC = () => {
@@ -89,7 +90,7 @@ const Header: React.FC = () => {
           <div 
             onClick={onSelectKaz}
             className={clsx(styles.link, styles.authLink,CURR_LOCALE === 'kk' && styles.activeLink)}> 
-                Каз
+              Каз
           </div>
           <div 
             onClick={onSelectRu}
@@ -100,6 +101,11 @@ const Header: React.FC = () => {
 
         
         <button className={styles.authBtn} onClick={redirectToApp}>{isAuth ?  t("app") : t("login")}</button>
+      </div>
+
+      <div className={styles.mobileAuthWrapper}>
+        <LanguageSelect />
+        <button className={styles.authBtn} onClick={redirectToApp}>{t("login")}</button>
       </div>
     </header>
   );
