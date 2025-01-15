@@ -8,7 +8,7 @@ import { useDeviceType } from '@/hooks/useDeviceType';
 import AboutUsMobileBlock from './mobile';
 
 const AboutUsBlock = () => {
-  const isMobile = useDeviceType();
+  const {isMobile} = useDeviceType();
 
   if(isMobile) {
     return <AboutUsMobileBlock />;

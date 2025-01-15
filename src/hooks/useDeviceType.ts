@@ -1,21 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useState,  useLayoutEffect } from 'react';
 
 export const useDeviceType = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const handleResize = () => {
-      console.log(window.innerWidth);
-      
+  useLayoutEffect(() => {
+    const detectDeviceType = () => {
       setIsMobile(window.outerWidth < 1100);
+      setIsLoading(false); 
     };
 
-    handleResize();
+    detectDeviceType();
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', detectDeviceType);
 
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', detectDeviceType);
+    };
   }, []);
 
-  return isMobile;
+  return { isMobile, isLoading };
 };

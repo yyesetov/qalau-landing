@@ -11,7 +11,7 @@ import { useDeviceType } from '@/hooks/useDeviceType';
 import FactoringMobileBlock from './mobile';
 const FactoringBlock = () => {
 
-  const isMobile = useDeviceType();
+  const {isMobile} = useDeviceType();
 
   if(isMobile) return <FactoringMobileBlock />;
   return(
