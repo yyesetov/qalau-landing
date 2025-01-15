@@ -11,6 +11,7 @@ export const LanguageSelect = () => {
 
   const onSelectLang = (locale: Locale) => {
     setUserLocale(locale);
+    setOpen(false);
   };
 
   const CURR_LOCALE = Cookies.get(LOCALE_KEY) as Locale || defaultLocale;
