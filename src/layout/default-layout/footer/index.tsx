@@ -19,6 +19,7 @@ const Footer: React.FC = () => {
       <div className={styles.text}> 
       © Информационная система по цифровизации строительной отрасли eQalau.kz 
       </div>
+      <hr className={styles.line}/>
       <div className={styles.linkWrapper}>
         <div className={`${styles.text} ${styles.link}`}> Написать нам </div>
         <Link href={`https://wa.me/${PHONE_NUMBER}`} target="_blank">

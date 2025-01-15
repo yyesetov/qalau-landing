@@ -142,3 +142,68 @@
     text-align: right;
     font-size: 14px;
 }
+
+@media (max-width: 900px) {
+
+ .wrapper {
+    flex-direction: column;
+    gap: 0;
+ }  
+ .partnersTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+ } 
+ .partnersBlock {
+    padding: 24px 16px;
+    background-color: #ffff;
+    border-radius: 0;
+ }
+ .contactsBlock {
+    border-radius: 0;
+ }
+
+ .partners {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+ }
+ .partner {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 0.5px solid #DCDCDD ;
+ }
+ .partner:last-child{
+    border-bottom: 0;
+ }
+ .contactsBlock {
+    padding: 24px 16px;
+ }
+ .contactTitle {
+    font-size: 16px;
+    line-height: 20px;
+ }
+ .whatsappTitle{
+    font-size: 14px;
+ }
+ .telegram {
+    font-size: 14px;
+ }
+ .contactBottom {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    margin-top: 50px;
+ }
+ .mailPhone{
+    width: 100%;
+ }
+ .mpTitle {
+    font-size: 16px;
+ }
+ .eqInfo {
+    margin-top: 30px;
+    text-align: left;
+    font-size: 14px;
+ }
+}

@@ -64,3 +64,22 @@
 .rotateArrow {
   transform: rotate(180deg);
 }
+
+
+@media (max-width: 900px) {
+  .wrapper {
+    border-radius: 0;
+    padding: 24px 16px;
+  }
+  .title {
+    text-align: left;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--bg-gold);
+    margin-bottom: 20px;
+  }
+  .faqAnswer .faqQuestion {
+    font-size: 14px;
+  }
+
+}

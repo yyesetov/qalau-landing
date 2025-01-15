@@ -42,15 +42,25 @@
 .telegram {
     background: #2CA5E0;
 }
+.line {
+    display: none;
+}
 
 /* --md */
 @media (max-width: 900px) {
     .text {
         white-space: wrap;
-        text-align: center;
+        text-align: left;
     }
     .wrapper {
         gap: 16px;
         flex-direction: column;
+        align-items: start;
+        padding: 24px 16px;
+    }
+    .line {
+        display: block;
+       border-top: 0.5px solid #DCDCDD; 
+       width: 100%;
     }
 }

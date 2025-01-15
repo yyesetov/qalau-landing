@@ -73,6 +73,9 @@
     border-top: 1px solid #ddd;
     animation: slideDown 0.3s ease forwards;
 }
+.mobileAuthWrapper {
+    display: none;
+}
 
 @keyframes slideDown {
     0% {
@@ -116,6 +119,11 @@
     .link {
         display: block;
     }
+
+    .mobileAuthWrapper{
+        display: flex;
+        gap: 10px;
+    }
 }
 
 /* --sm */
@@ -123,4 +131,26 @@
     .wrapper {
         padding: 16px;
     }
+}
+
+.none {
+    display: none;
+}
+.langSelect {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: #fff;
+    top: 100%;
+    z-index: 1000;
+    width: 100%;
+    box-shadow: 5px 5px 5px #ddd;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.langSelectWrapper {
+    position: relative;
 }

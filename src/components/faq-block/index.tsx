@@ -8,6 +8,7 @@ import clsx from 'classnames';
 import { FAQ } from './data';
 import styles from './styles.module.css';
 import ArrowDown from '@/assets/arrow-down.png';
+import { IS_DEV } from '@/config/constants';
 
 const FAQBlock = () => {
 
@@ -20,6 +21,10 @@ const FAQBlock = () => {
     }
     setActiveIndex(id);
   };
+
+  if(!IS_DEV) {
+    return null;
+  }
 
   return (
     <div id='faq' className={styles.wrapper}>
