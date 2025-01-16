@@ -7,7 +7,7 @@ import ProblemSolutionMobileBlock from './mobile';
 
 const ProblemSolutionBlock = () => {
 
-  const {isMobile} = useDeviceType();
+  const isMobile = useDeviceType();
 
   if(isMobile){
     return <ProblemSolutionMobileBlock />;

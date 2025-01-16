@@ -7,13 +7,11 @@ import Header from './header';
 import Footer from './footer';
 
 import * as amplitude from '@amplitude/analytics-browser';
-import { useDeviceType } from '@/hooks/useDeviceType';
-import SplashScreen from './splash-screen';
 
 const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   const { children } = props;
 
-  const {isLoading} = useDeviceType();
+
 
   const initAmplitude = () => {
     if (process.env.NODE_ENV !== 'production'){
@@ -33,10 +31,6 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   useEffect(() => {
     initAmplitude();
   },[]);
-
-  if(isLoading) {
-    return <SplashScreen/>;
-  }
 
   return (
     <div className={styles.wrapper}>

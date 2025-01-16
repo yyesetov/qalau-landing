@@ -13,11 +13,10 @@ import InformationBlocksMobile from './mobile';
 
 
 const InformationBlocks: React.FC = () => {
-  const {isMobile} = useDeviceType();
+  const isMobile = useDeviceType();
   const t = useTranslations("InformationBlocks");
 
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
-
   const INFOS = [
     {id: 1, title: t("item1")},
     {id: 2, title: t("item2")},
@@ -26,8 +25,6 @@ const InformationBlocks: React.FC = () => {
     {id: 5, title: t("item5")},
     {id: 6, title: t("item6")},
   ];
-
-  
 
   if(isMobile) {
     return <InformationBlocksMobile infos={INFOS} />;
