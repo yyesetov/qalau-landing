@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export const useDeviceType = (breakpoint = 768) => {
+ 
   const [isMobile, setIsMobile] = useState(window?.innerWidth <= breakpoint);
 
   useEffect(() => {
