@@ -19,10 +19,12 @@ const PartnersBlock = () => {
         </div>
         <div className={styles.partners}>
           {PARTNERS.map(item => (
-            <div key={item.id} className={styles.partner}>
+            <Link key={item.id} href={item.link} target="_blank" className={styles.partner}>
+          
               <Image src={item.image} alt={`partner-${item.id}`} />
               <div className={styles.partnerTitle}>{item.title}</div>
-            </div>
+             
+            </Link>
           ))}
         </div>
       </div>
