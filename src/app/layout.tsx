@@ -11,6 +11,7 @@ const onest = Onest({ subsets: ['latin', 'cyrillic'] });
 export const metadata: Metadata = {
   title: "E-Qalau",
   description: "Информационная система по цифровизации строительной отрасли",
+  keywords: 'qalau, e-qalau, eqalau, eqala',
   robots: {
     index: true,
     follow: false
