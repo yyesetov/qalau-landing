@@ -25,8 +25,6 @@ WORKDIR /app
 # Copy the standalone output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/node_modules ./node_modules
 
 # Handle the public directory
 # RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
@@ -43,4 +41,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:3000/ || exit 1
 
 # Start the application
-CMD ["node", "server.js"]
+CMD ["node", "server.js "]
