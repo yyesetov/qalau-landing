@@ -15,7 +15,6 @@ import InformationBlocksMobile from './mobile';
 const InformationBlocks: React.FC = () => {
   const isMobile = useDeviceType();
 
-  console.log('INFORMATION BLOCK',isMobile);
   
   const t = useTranslations("InformationBlocks");
 
