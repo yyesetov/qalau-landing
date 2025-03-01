@@ -14,6 +14,9 @@ import InformationBlocksMobile from './mobile';
 
 const InformationBlocks: React.FC = () => {
   const isMobile = useDeviceType();
+
+  console.log('INFORMATION BLOCK',isMobile);
+  
   const t = useTranslations("InformationBlocks");
 
   const BASE_URL = process.env.NEXT_PUBLIC_APP_LINK;
