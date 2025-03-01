@@ -25,6 +25,8 @@ WORKDIR /app
 # Copy the standalone output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/node_modules ./node_modules
 
 # Handle the public directory
 # RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi

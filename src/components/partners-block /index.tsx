@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-import { PARTNERS } from './data';
 import styles from './styles.module.css';
 
 import Mail from '@/assets/contacts/mail.png';
@@ -13,22 +12,7 @@ import { EMAIL_ADDRESS, PHONE_NUMBER } from '@/config/constants';
 const PartnersBlock = () => {
   return (
     <div id='partners' className={styles.wrapper}>
-      <div className={styles.partnersBlock}>
-        <div className={styles.partnersTitle}>
-            Наши партнеры
-        </div>
-        <div className={styles.partners}>
-          {PARTNERS.map(item => (
-            <Link key={item.id} href={item.link} target="_blank" className={styles.partner}>
-          
-              <Image src={item.image} alt={`partner-${item.id}`} />
-              <div className={styles.partnerTitle}>{item.title}</div>
-             
-            </Link>
-          ))}
-        </div>
-      </div>
-
+      
       <div className={styles.contactsBlock}>
         <div className={styles.bluredBg}></div>
         <div className={styles.contactContent}>
