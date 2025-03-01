@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import '../styles/globals.css';
 import { getLocale, getMessages } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
+import Head from 'next/head';
 
 const onest = Onest({ subsets: ['latin', 'cyrillic'] });
-
 
 export const metadata: Metadata = {
   title: "E-Qalau",
@@ -28,7 +28,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <head>
+      <Head>
      
         <script
           async
@@ -56,7 +56,7 @@ export default async function RootLayout({
             `,
           }}
         />
-      </head>
+      </Head>
       <body className={onest.className}>
         <NextIntlClientProvider messages={messages}>
           <DefaultLayout>

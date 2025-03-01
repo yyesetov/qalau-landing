@@ -3,10 +3,13 @@
 import React, { useEffect } from 'react';
 import { DefaultLayoutProps } from './types';
 import styles from './styles.module.css';
-import Header from './header';
 import Footer from './footer';
 
 import * as amplitude from '@amplitude/analytics-browser';
+import dynamic from 'next/dynamic';
+
+const Header = dynamic(() => import("./header"), { ssr: false });
+
 
 const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   const { children } = props;
