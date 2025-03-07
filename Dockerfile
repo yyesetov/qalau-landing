@@ -7,12 +7,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 
-# Copy all files, including non-ignored ones
+# Copy all files
 COPY . .
-
-# Debugging: Check files in the container
-RUN ls -la /app
-RUN ls -la /app/src
 
 # Build the application
 RUN npm run build
@@ -22,11 +18,14 @@ FROM node:18-alpine
 
 WORKDIR /app
 
+# Install curl before changing user
+RUN apk update && apk add --no-cache curl
+
 # Copy the standalone output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Handle the public directory
+# Optionally handle the public directory
 # RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
 
 # Create a non-root user for security
