@@ -23,7 +23,6 @@ build:
     entrypoint: ['']
   before_script:
     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
-    - echo "151.101.128.215 repo.maven.apache.org" >> /etc/hosts
   script:
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
