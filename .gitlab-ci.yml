@@ -1,29 +1,75 @@
 stages:
+  - build
   - deploy
+
+# build-only-MR:
+#   stage: build
+#   #  tags:
+#   #    - docker
+#   image:
+#     name: gcr.io/kaniko-project/executor:v1.9.2-debug
+#   script:
+#     - /kaniko/executor
+#       --context "${CI_PROJECT_DIR}"
+#       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+#       --no-push
+#   only:
+#     - merge_requests
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.2-debug
+    entrypoint: ['']
+  before_script:
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - echo "151.101.128.215 repo.maven.apache.org" >> /etc/hosts
+  script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:latest"
+  only:
+    - main
 
 deploy:
   stage: deploy
+  image: alpine:latest
   before_script:
-    - if command -v apk >/dev/null; then
-      apk --no-cache add openssh-client;
-      elif command -v apt-get >/dev/null; then
-      apt-get update && apt-get install -y openssh-client;
-      elif command -v yum >/dev/null; then
-      yum install -y openssh-clients;
-      else
-      echo "No compatible package manager found." && exit 1;
-      fi
-    - command -v ssh-agent >/dev/null || { echo "ssh-agent not found" && exit 1; }
+    - apk add --no-cache openssh-client docker-cli
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
     - eval $(ssh-agent -s)
-    - mkdir -p .ssh
-    - chmod 700 .ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > .ssh/id_rsa
-    - chmod 600 .ssh/id_rsa
-    - ssh-add .ssh/id_rsa
-    - touch .ssh/known_hosts
-    - ssh-keyscan -H 92.38.48.234 >> .ssh/known_hosts
+    - echo "${SSH_PRIVATE_KEY}" | tr -d '\r' | ssh-add -
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
-    - export HOME=$PWD
-    - ssh -o UserKnownHostsFile=$HOME/.ssh/known_hosts root@92.38.48.234 "~/deploy_landing.sh"
-  only:
-    - main
+    - ssh ${SERVER_USER}@${SERVER_HOST} "docker compose up qalau-landing --build --detach"
+# stages:
+#   - deploy
+
+# deploy:
+#   stage: deploy
+#   before_script:
+#     - if command -v apk >/dev/null; then
+#       apk --no-cache add openssh-client;
+#       elif command -v apt-get >/dev/null; then
+#       apt-get update && apt-get install -y openssh-client;
+#       elif command -v yum >/dev/null; then
+#       yum install -y openssh-clients;
+#       else
+#       echo "No compatible package manager found." && exit 1;
+#       fi
+#     - command -v ssh-agent >/dev/null || { echo "ssh-agent not found" && exit 1; }
+#     - eval $(ssh-agent -s)
+#     - mkdir -p .ssh
+#     - chmod 700 .ssh
+#     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > .ssh/id_rsa
+#     - chmod 600 .ssh/id_rsa
+#     - ssh-add .ssh/id_rsa
+#     - touch .ssh/known_hosts
+#     - ssh-keyscan -H 92.38.48.234 >> .ssh/known_hosts
+#   script:
+#     - export HOME=$PWD
+#     - ssh -o UserKnownHostsFile=$HOME/.ssh/known_hosts root@92.38.48.234 "~/deploy_landing.sh"
+#   only:
+#     - main
