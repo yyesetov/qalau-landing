@@ -25,11 +25,11 @@ RUN apk update && apk add --no-cache curl
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Optionally handle the public directory
-# RUN mkdir -p ./public && if [ -d "/app/public" ]; then cp -r /app/public ./public; fi
-
-# Create a non-root user for security
+# Change ownership of the application directory
 RUN adduser -D eqalau
+RUN chown -R eqalau:eqalau /app
+
+# Switch to non-root user
 USER eqalau
 
 # Expose the application port
