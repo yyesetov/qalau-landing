@@ -31,7 +31,7 @@ const Header: React.FC = () => {
     element?.scrollIntoView({behavior:"smooth",block:"start"});
   };
 
-  const redirectToApp = () => router.push(`${BASE_URL}/app`);
+  const redirectToApp = () => router.push(`${BASE_URL}/app/project`);
 
   const onSelectKaz = () => {
     setUserLocale('kk');
