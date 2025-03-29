@@ -1,20 +1,20 @@
 stages:
   - build
   - deploy
+  - build_for_prod
+  - deploy_for_prod
 
-# build-only-MR:
-#   stage: build
-#   #  tags:
-#   #    - docker
-#   image:
-#     name: gcr.io/kaniko-project/executor:v1.9.2-debug
-#   script:
-#     - /kaniko/executor
-#       --context "${CI_PROJECT_DIR}"
-#       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-#       --no-push
-#   only:
-#     - merge_requests
+
+variables:
+  # Define the target Helm chart path within the Helm repo
+  HELM_CHART_PATH: "prod/qalau-landing-chart/values.yaml"
+  # Define the Helm repo SSH URL (update if different)
+  HELM_REPO_URL: "git@gitlab.e-qalau.kz:devops/helm-configuration.git"
+  # Define the branch to update in the Helm repo
+  HELM_REPO_BRANCH: "main" # Or whichever branch Argo CD monitors
+  # Define Git user for commit in Helm repo
+  GIT_USER_EMAIL: "gitlab-ci@e-qalau.kz" # Use a relevant email
+  GIT_USER_NAME: "gitlabci"
 
 build:
   stage: build
@@ -43,3 +43,57 @@ deploy:
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
     - ssh ${SERVER_USER}@${SERVER_HOST} "docker compose up qalau-landing --build --detach"
+
+build_for_prod:
+  stage: build_for_prod
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.2-debug
+    entrypoint: ['']
+  # Assuming Kaniko authentication is configured via GitLab service connection or other means
+  # If you need the explicit config file:
+  # before_script:
+  #   - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+  script:
+    # Use CI_COMMIT_SHORT_SHA for a shorter, unique tag based on the commit
+    - echo "Building image with tag ${CI_COMMIT_SHORT_SHA}"
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile.prod"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" # Tag with commit SHA
+      # Optionally, also push 'latest' or another tag if needed, but commit SHA is best for Argo CD
+      # --destination "${CI_REGISTRY_IMAGE}:latest"
+  rules:
+    # Run only for commits on the main branch
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy_for_prod:
+  stage: deploy_for_prod
+  image: alpine:latest
+  needs: [build_for_prod]
+  before_script:
+    # Install only git and yq (no ssh needed)
+    - apk add --no-cache git yq
+    # Configure Git user for commit (STILL REQUIRED!)
+    - git config --global user.email "${GIT_USER_EMAIL}"
+    - git config --global user.name "${GIT_USER_NAME}"
+  script:
+    - echo "Cloning Helm repository using Deploy Token..."
+    # Use 'gitlab-ci-token' as username and the Project Access Token variable as the password
+    - git clone "https://gitlab-ci-token:${HELM_PROJECT_TOKEN}@gitlab.e-qalau.kz/devops/helm-configuration.git" helm-repo    
+    - cd helm-repo
+    - echo "Updating ${HELM_CHART_PATH} with image tag ${CI_COMMIT_SHORT_SHA}..."
+    - yq eval ".image.tag = \"${CI_COMMIT_SHORT_SHA}\"" -i "${HELM_CHART_PATH}"
+
+    - git status
+    - |
+      if ! git diff --quiet "${HELM_CHART_PATH}"; then
+        echo "Changes detected in values.yaml, committing and pushing..."
+        git add "${HELM_CHART_PATH}"
+        git commit -m "ci: Update ui-web image tag to ${CI_COMMIT_SHORT_SHA} [skip ci]"
+        # Push using the same credential method (origin URL already has it)
+        git push origin HEAD:"${HELM_REPO_BRANCH}"
+      else
+        echo "No changes detected in values.yaml, skipping commit."
+      fi
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
