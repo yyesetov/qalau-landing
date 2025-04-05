@@ -11,7 +11,7 @@ RUN npm install
 COPY . .
 
 # Build the application
-RUN npm run build:dev
+RUN npm run build
 
 # Stage 2: Create a minimal production image
 FROM node:18-alpine
