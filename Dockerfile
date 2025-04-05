@@ -21,11 +21,14 @@ WORKDIR /app
 # Install curl before changing user
 RUN apk update && apk add --no-cache curl
 
-# Copy the standalone output
+# Copy the standalone output from the builder stage
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Change ownership of the application directory
+# Create and set ownership for the .next/cache directory
+RUN mkdir -p /app/.next/cache && chown -R eqalau:eqalau /app/.next
+
+# Create a non-root user and switch to it
 RUN adduser -D eqalau
 RUN chown -R eqalau:eqalau /app
 
