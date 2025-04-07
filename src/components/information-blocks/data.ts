@@ -1,7 +1,7 @@
-import File from '../../assets/information-blocks/file.png';
-import Clock from '../../assets/information-blocks/clock.png';
-import Settings from '../../assets/information-blocks/settings.png';
-import Building from '../../assets/information-blocks/building.png';
+import File from '../../../public/assets/information-blocks/file.png';
+import Clock from '../../../public/assets/information-blocks/clock.png';
+import Settings from '../../../public/assets/information-blocks/settings.png';
+import Building from '../../../public/assets/information-blocks/building.png';
 
 export const BLOCKS = [
   {

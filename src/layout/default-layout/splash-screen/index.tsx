@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import styles from './styles.module.css';
-import Logo from '@/assets/brand-logo.svg';
+import Logo from '../../../../public/assets/brand-logo.svg';
 
 const SplashScreen = () => {
   return (

@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import styles from './styles.module.css';
-import EqMobile from '@/assets/information-blocks/mobile-eqalau.png';
-import ArrowRight from '@/assets/right.png';
+import EqMobile from '../../../../public/assets/information-blocks/mobile-eqalau.png';
+import ArrowRight from '../../../../public/assets/right.png';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 

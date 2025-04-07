@@ -3,10 +3,10 @@ import Image from 'next/image';
 
 import styles from './styles.module.css';
 
-import CheckImg from '@/assets/factoring/check.png';
-import ShieldImg from '@/assets/factoring/shield.png';
-import BuildindImg from '@/assets/factoring/building.png';
-import FactoringBgImg from '@/assets/factoring/factoring-bg.png';
+import CheckImg from '../../../../public/assets/factoring/check.png';
+import ShieldImg from '../../../../public/assets/factoring/shield.png';
+import BuildindImg from '../../../../public/assets/factoring/building.png';
+import FactoringBgImg from '../../../../public/assets/factoring/factoring-bg.png';
 
 const FactoringMobileBlock = () => {
 

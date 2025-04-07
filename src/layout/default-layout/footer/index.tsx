@@ -1,19 +1,15 @@
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 
 import clsx from 'classnames';
 import styles from './styles.module.css';
-
-import WhatsApp from '@/assets/contacts/whatsapp.png';
-import Telegram from '@/assets/contacts/telegram.png';
-import Link from 'next/link';
 import { PHONE_NUMBER } from '@/config/constants';
+import WhatsApp from '../../../../public/assets/contacts/whatsapp.png';
+import Telegram from '../../../../public/assets/contacts/telegram.png';
 
 const Footer: React.FC = () => {
  
-
-
-
   return (
     <footer className={styles.wrapper}>
       <div className={styles.text}> 

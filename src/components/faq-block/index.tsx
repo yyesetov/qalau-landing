@@ -7,8 +7,10 @@ import clsx from 'classnames';
 
 import { FAQ } from './data';
 import styles from './styles.module.css';
-import ArrowDown from '@/assets/arrow-down.png';
 import { IS_DEV } from '@/config/constants';
+
+import ArrowDown from '../../../public/assets/arrow-down.png';
+
 
 const FAQBlock = () => {
 

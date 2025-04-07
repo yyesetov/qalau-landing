@@ -5,8 +5,9 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import styles from './styles.module.css';
-import ArrowRight from '@/assets/arrow-right.png';
-import EqMobile from "@/assets/information-blocks/mobile-eqalau.png";
+// import ArrowRight from '@/assets/arrow-right.png';
+import ArrowRight from '../../../public/assets/arrow-right.png';
+import EqMobile from "../../../public/assets/information-blocks/mobile-eqalau.png";
 import { useDeviceType } from '@/hooks/useDeviceType';
 import InformationBlocksMobile from './mobile';
 

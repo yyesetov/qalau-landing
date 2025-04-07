@@ -1,7 +1,7 @@
-import Bag from "@/assets/problem-solution/bag.png";
-import Calendar from "@/assets/problem-solution/calendar.png";
-import Chart from "@/assets/problem-solution/chart.png";
-import House from "@/assets/problem-solution/house.png";
+import Bag from "../../../public/assets/problem-solution/bag.png";
+import Calendar from "../../../public/assets/problem-solution/calendar.png";
+import Chart from "../../../public/assets/problem-solution/chart.png";
+import House from "../../../public/assets/problem-solution/house.png";
 
 
 export const PROBLEM_SOLUTION = [

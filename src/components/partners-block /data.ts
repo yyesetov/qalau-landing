@@ -1,6 +1,6 @@
-import AO_Kaz from '../../assets/information-sponsors/AO_Kaz.png';
-import Emblem from '../../assets/information-sponsors/Emblem.png';
-import GV_Expert from '../../assets/information-sponsors/GV_Expert.png';
+import AO_Kaz from '../../../public/assets/information-sponsors/AO_Kaz.png';
+import Emblem from '../../../public/assets/information-sponsors/Emblem.png';
+import GV_Expert from '../../../public/assets/information-sponsors/GV_Expert.png';
 
 
 export const PARTNERS = [

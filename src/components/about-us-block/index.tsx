@@ -2,10 +2,10 @@
 import Image from 'next/image';
 import styles from './styles.module.css';
 
-import EqAdminImg from "@/assets/about-us/eq-admin.png";
 import { STATISTICS } from './data';
-import { useDeviceType } from '@/hooks/useDeviceType';
 import AboutUsMobileBlock from './mobile';
+import { useDeviceType } from '@/hooks/useDeviceType';
+import EqAdminImg from "../../../public/assets/about-us/eq-admin.png";
 
 const AboutUsBlock = () => {
   const isMobile = useDeviceType();

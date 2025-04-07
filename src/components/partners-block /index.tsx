@@ -3,12 +3,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import styles from './styles.module.css';
-
-import Mail from '@/assets/contacts/mail.png';
-import Phone from '@/assets/contacts/call.png';
-import WhatsApp from '@/assets/contacts/whatsapp.png';
-import Telegram from '@/assets/contacts/telegram.png';
 import { EMAIL_ADDRESS, PHONE_NUMBER } from '@/config/constants';
+
+import Mail from '../../../public/assets/contacts/mail.png';
+import Phone from '../../../public/assets/contacts/call.png';
+import WhatsApp from '../../../public/assets/contacts/whatsapp.png';
+import Telegram from '../../../public/assets/contacts/telegram.png';
 
 const PartnersBlock = () => {
   return (

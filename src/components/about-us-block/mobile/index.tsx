@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { STATISTICS } from '../data';
 import styles from './styles.module.css';
-import EqAdmin from '@/assets/about-us/eq-admin.png';
+import EqAdmin from '../../../../public/assets/about-us/eq-admin.png';
 
 const AboutUsMobileBlock = () => {
 

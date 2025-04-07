@@ -7,7 +7,7 @@ import clsx from 'classnames';
 import Cookies from 'js-cookie';
 
 import styles from './styles.module.css';
-import BrandIcon from '@/assets/brand-logo.svg';
+import BrandIcon from '../../../../public/assets/brand-logo.svg';
 import { isTokenExpired } from '@/utils';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 import { useRouter } from 'next/navigation';
