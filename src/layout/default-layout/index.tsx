@@ -13,9 +13,7 @@ const Header = dynamic(() => import("./header"), { ssr: false });
 
 const DefaultLayout: React.FC<DefaultLayoutProps> = (props) => {
   const { children } = props;
-
-
-
+  
   const initAmplitude = () => {
     if (process.env.NODE_ENV !== 'production'){
       return ;
