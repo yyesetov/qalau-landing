@@ -3,44 +3,49 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
+# Install optional build tools
+RUN apk add --no-cache libc6-compat
+
 # Copy package files and install dependencies
 COPY package*.json ./
 RUN npm install
 
-# Copy all files
+# Copy source files
 COPY . .
 
 # Build the application
 RUN npm run build
 
-# Stage 2: Create a minimal production image
+# Stage 2: Minimal production image
 FROM node:18-alpine
 
 WORKDIR /app
 
-# Install curl before changing user
+# Install curl
 RUN apk update && apk add --no-cache curl
 
-# Copy the standalone output from the builder stage
+# Create a non-root user and set permissions
+RUN adduser -D eqalau \
+  && mkdir -p /app/.next/cache \
+  && chown -R eqalau:eqalau /app
+
+# Copy build output from builder stage
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-
-# Create and set ownership for the .next/cache directory
-RUN mkdir -p /app/.next/cache && chown -R eqalau:eqalau /app/.next
-
-# Create a non-root user and switch to it
-RUN adduser -D eqalau
-RUN chown -R eqalau:eqalau /app
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/next.config.js ./
+COPY --from=builder /app/node_modules ./node_modules
 
 # Switch to non-root user
 USER eqalau
 
-# Expose the application port
+# Expose port
 EXPOSE 3000
 
-# Add health check
+# Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:3000/ || exit 1
 
-# Start the application
+# Start app
 CMD ["node", "server.js"]
