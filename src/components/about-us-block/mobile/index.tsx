@@ -1,7 +1,7 @@
 
 import Image from 'next/image';
 
-import { STATISTICS } from '../data';
+// import { STATISTICS } from '../data';
 import styles from './styles.module.css';
 import EqAdmin from '../../../../public/assets/about-us/eq-admin.png';
 
@@ -31,7 +31,7 @@ const AboutUsMobileBlock = () => {
           <Image src={EqAdmin} alt='eq-admin' fill/>
         </div>
 
-        <div className={styles.statistics}>
+        {/* <div className={styles.statistics}>
     
           {STATISTICS.map(item => (
             <div key={item.id} className={styles.statistic}>
@@ -39,7 +39,7 @@ const AboutUsMobileBlock = () => {
               <div className={styles.statSubtitle}>{item.subtitle}</div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
       
     </div>

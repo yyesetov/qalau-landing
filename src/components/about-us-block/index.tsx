@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import styles from './styles.module.css';
 
-import { STATISTICS } from './data';
+// import { STATISTICS } from './data';
 import AboutUsMobileBlock from './mobile';
 import { useDeviceType } from '@/hooks/useDeviceType';
 import EqAdminImg from "../../../public/assets/about-us/eq-admin.png";
@@ -27,16 +27,14 @@ const AboutUsBlock = () => {
           </div>
         </div>
 
-        <div className={styles.statistics}>
-    
+        {/* <div className={styles.statistics}>
           {STATISTICS.map(item => (
             <div key={item.id} className={styles.statistic}>
               <div className={styles.statTitle}>{item.title}</div>
               <div className={styles.statSubtitle}>{item.subtitle}</div>
             </div>
           ))}
-      
-        </div>
+        </div> */}
       </div>
       <div className={styles.contentRight}>
         <div className={styles.bluredBg}>
