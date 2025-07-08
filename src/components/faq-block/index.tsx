@@ -30,7 +30,7 @@ const tariffs = [
 
 export default function TariffCards() {
   return (
-    <div className={styles.container}>
+    <div id="faq" className={styles.container}>
       <div className={styles.promoBanner}>
                 🎁 3 месяца БЕСПЛАТНО!
       </div>
