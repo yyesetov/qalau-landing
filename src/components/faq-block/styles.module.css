@@ -1,16 +1,16 @@
-/* components/Tariffs.module.css */
 
-/* .container takes over the styling of the body for the component's scope */
+
 .container {
-  max-width: 1250px;
+  
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   /* Adjust height as needed for your layout.
      On desktop, this ensures the component centers vertically.
      On mobile, the media query below allows scrolling. */
-  height: calc(100vh - 40px);
+  height: 100%;
   margin: 20px auto;
   padding: 20px;
   background-color: var(--card-background);
@@ -19,7 +19,6 @@
   text-align: center;
   animation: fadeIn var(--transition-speed);
 }
-
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -46,236 +45,149 @@
   100% { transform: scale(1); box-shadow: var(--shadow); }
 }
 
-/* Grid for main tariffs (3 per row) */
-.mainTariffGrid {
+
+.grid {
+  max-width: 1100px;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap-size);
-  margin-top: 15px;
-  margin-bottom: 0;
   align-items: stretch;
-  flex-grow: 1;
-  flex-shrink: 0;
 }
 
-.tariffCard {
+.card {
   background-color: var(--card-background);
-  border: 1px solid #e6e9ed;
+  border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
-  padding: 15px 12px;
-  flex: 0 0 calc(33.33% - (var(--gap-size) * 2 / 3));
-  max-width: calc(33.33% - (var(--gap-size) * 2 / 3));
-  min-height: 190px;
+  padding: 25px 20px;
   box-shadow: var(--shadow);
   transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-
-.tariffCard:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--hover-shadow);
-  border-color: var(--primary-color);
-}
-
-/* Individual tariff block (separate at the bottom) */
-.individualTariffBlock {
-  margin-top: 20px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.tariffCard.individual { /* Specific styles for the individual tariff card */
-  background-color: var(--background-dark);
-  border-color: var(--primary-color);
+  flex: 1 1 300px;
+  max-width: 340px;
   position: relative;
   overflow: hidden;
-  min-height: 220px;
-  width: 100%;
-  max-width: 500px;
-  flex: 0 0 auto;
-  padding: 15px 20px;
 }
 
-.tariffCard.individual::before {
-  content: 'Премиум';
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+}
+
+.ribbon {
   position: absolute;
-  top: 6px;
-  right: -15px;
-  background-color: var(--primary-color);
-  color: #fff;
-  padding: 2px 18px 2px 8px;
-  font-size: 0.7em;
-  font-weight: 600;
+  width: 140px;
+  height: 40px;
+  top: 15px;
+  right: -35px;
   transform: rotate(45deg);
-  transform-origin: 100% 0;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-.tariffCard.individual:hover::before {
-  background-color: var(--primary-dark-variant);
-}
-
-/* Tariff card headings */
-.tariffCard h2 {
-  font-size: 1.6em;
-  color: var(--text-color);
-  margin-bottom: 5px;
+  background-color: var(--corporate-color);
+  color: #fff;
+  font-size: 0.75em;
   font-weight: 600;
-  transition: color var(--transition-speed);
-}
-.tariffCard:hover h2 {
-  color: var(--primary-color);
-}
-
-/* Tariff prices */
-.price {
-  font-size: 2.2em;
-  font-weight: 700;
-  color: var(--primary-color);
-  margin-bottom: 8px;
-  line-height: 1;
-}
-
-.price span {
-  font-size: 0.35em;
-  font-weight: 500;
-  color: var(--light-text-color);
-}
-
-/* Lists within cards */
-.tariffCard ul {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 8px;
-  text-align: center;
-  flex-grow: 1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 10;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  line-height: 1.2;
 }
 
-.tariffCard ul li {
-  font-size: 0.8em;
-  color: var(--light-text-color);
-  margin-bottom: 2px;
-  font-weight: 400;
-}
-
-/* Styles for individual tariff list and note */
-.tariffCard.individual ul {
-  text-align: left;
+.header {
+  display: flex;
   align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
 }
 
-.tariffCard.individual ul li {
-  padding-left: 15px;
-  position: relative;
-  margin-bottom: 4px;
-}
-
-.tariffCard.individual ul li::before {
-  content: '✓';
+.icon {
+  font-size: 1.8em;
   color: var(--primary-color);
+  margin-top: -5px;
+}
+
+.titleGroup h2 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.titleGroup p {
+  font-size: 0.85em;
+  color: var(--secondary-text-color);
+  line-height: 1.4;
+  min-height: 40px;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  flex-grow: 1;
+}
+
+.card ul li {
+  font-size: 0.85em;
+  color: var(--secondary-text-color);
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.card ul li::before {
+  content: '✓';
+  color: var(--corporate-color);
   position: absolute;
   left: 0;
   font-weight: 700;
-  font-size: 0.9em;
 }
 
 .note {
-  font-size: 0.75em;
-  color: var(--light-text-color);
-  margin-top: 5px;
+  font-size: 0.8em;
+  color: var(--secondary-text-color);
   font-style: italic;
+  margin-top: 15px;
 }
 
-/* Responsiveness */
-@media (max-width: 1200px) {
-  .container {
-      max-width: 900px;
-  }
-  .tariffCard {
-      flex: 0 0 calc(50% - (var(--gap-size) / 2));
-      max-width: calc(50% - (var(--gap-size) / 2));
-      min-height: 180px;
-      padding: 12px 10px;
-  }
-  .tariffCard.individual {
-      max-width: 450px;
-      min-height: 210px;
-      padding: 15px 18px;
-  }
-  .promoBanner {
-      font-size: 1.1em;
-  }
+.priceSection {
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  margin-top: auto;
+  text-align: center;
+}
+
+.price {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.price span {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--secondary-text-color);
+}
+
+.individual {
+  border-color: var(--corporate-color);
+}
+
+.individual .price {
+  font-size: 1.2em;
 }
 
 @media (max-width: 768px) {
-  .container {
-      padding: 15px;
-      margin: 15px auto;
-      height: auto; /* Allow scrolling on smaller screens */
-      overflow-y: auto;
+  .card {
+    min-height: auto;
+    width: 100%;
+    max-width: 400px;
   }
-  .promoBanner {
-      font-size: 1em;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-  }
-  .mainTariffGrid, .individualTariffBlock {
-      margin-top: 10px;
-  }
-  .tariffCard, .tariffCard.individual {
-      flex: 0 0 100%;
-      max-width: 280px;
-      margin: 0 auto;
-      min-height: 150px;
-      padding: 10px 8px;
-  }
-  .tariffCard.individual {
-      min-height: 190px;
-      padding: 12px 15px;
-  }
-  .tariffCard h2 {
-      font-size: 1.3em;
-  }
-  .price {
-      font-size: 1.8em;
-  }
-  .tariffCard ul li {
-      font-size: 0.7em;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-      padding: 10px;
-      margin: 10px auto;
-  }
-  .promoBanner {
-      font-size: 0.8em;
-      padding: 5px 8px;
-  }
-  .tariffCard, .tariffCard.individual {
-      min-height: 130px;
-      padding: 8px 6px;
-  }
-  .tariffCard h2 {
-      font-size: 1.1em;
-  }
-  .price {
-      font-size: 1.5em;
-  }
-  .tariffCard ul li {
-      font-size: 0.65em;
-  }
-  .tariffCard.individual {
-      min-height: 160px;
+  .titleGroup p {
+    min-height: 0;
   }
 }
