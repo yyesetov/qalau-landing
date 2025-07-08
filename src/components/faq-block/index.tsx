@@ -1,56 +1,71 @@
-'use client';
+// components/Tariffs.js
+import React from 'react';
+import styles from './styles.module.css'; 
 
-import Image from 'next/image';
-import { useState } from 'react';
-
-import clsx from 'classnames';
-
-import { FAQ } from './data';
-import styles from './styles.module.css';
-import { IS_DEV } from '@/config/constants';
-
-import ArrowDown from '../../../public/assets/arrow-down.png';
-
-
-const FAQBlock = () => {
-
-  const [activeIndex,setActiveIndex] = useState<number | null>(null);
-
-  const handleClick = (id: number) => {
-    if(id === activeIndex) {
-      setActiveIndex(null);
-      return;
-    }
-    setActiveIndex(id);
-  };
-
-  if(!IS_DEV) {
-    return null;
-  }
-
+const Tariffs = () => {
   return (
-    <div id='faq' className={styles.wrapper}>
-      <div className={styles.title}>Вопрос — Ответ</div>
+  // The main container for the tariffs section
+    <div id='faq' className={styles.container}>
+      {/* Promotional banner */}
+      <div className={styles.promoBanner}>
+                🎁 3 месяца БЕСПЛАТНО!
+      </div>
 
-      <div className={styles.faqContainer}>
-        {FAQ.map(item => (
-          <div key={item.id} className={styles.faqItem} >
-            <div className={styles.faqQuestion}  onClick={() => handleClick(item.id)}>
-              <span>{item.question}</span>
-              <Image 
-                src={ArrowDown} 
-                alt='arrow-down' 
-                className={clsx(styles.arrow,activeIndex === item.id ? styles.rotateArrow: "")} />
-            </div>
-
-            <div className={clsx(styles.faqAnswer,activeIndex === item.id && styles.faqAnswerOpen)}>
-              <p>{item.answer}</p>
-            </div>
+      {/* Grid for main tariff cards */}
+      <div className={styles.mainTariffGrid}>
+        {/* Basic Tariff Card */}
+        <div className={styles.tariffCard}>
+          <h2>Базовый</h2>
+          <div className={styles.price}>
+                        70 000 <span>тг.</span>
           </div>
-        ))}
+          <ul>
+            <li>До 1 млрд. оборота</li>
+          </ul>
+        </div>
+
+        {/* Standard Tariff Card */}
+        <div className={styles.tariffCard}>
+          <h2>Стандарт</h2>
+          <div className={styles.price}>
+                        95 000 <span>тг.</span>
+          </div>
+          <ul>
+            <li>От 1 млрд. до 5 млрд. оборота</li>
+          </ul>
+        </div>
+
+        {/* Premium Tariff Card */}
+        <div className={styles.tariffCard}>
+          <h2>Премиум</h2>
+          <div className={styles.price}>
+                        120 000 <span>тг.</span>
+          </div>
+          <ul>
+            <li>От 5 млрд. до 10 млрд. оборота</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Individual Tariff Block */}
+      <div className={styles.individualTariffBlock}>
+        {/* Individual Tariff Card */}
+        <div className={`${styles.tariffCard} ${styles.individual}`}>
+          <h2>Индивидуальный</h2>
+          <div className={styles.price}>По запросу</div>
+          <ul>
+            <li>Для оборотов свыше 30 млрд.</li>
+            <li>Эксклюзивные решения</li>
+            <li>Персонализированный подход</li>
+            <li>Приоритетный сервис 24/7</li>
+          </ul>
+          <div className={styles.note}>
+                        Обсудим ваши потребности и предложим идеальный тариф.
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-export default FAQBlock;
+export default Tariffs;

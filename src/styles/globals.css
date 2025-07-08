@@ -1,10 +1,19 @@
+/* styles/globals.css */
+
+/* Import Google Fonts at the top */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles */
 html,
 body {
     margin: 0;
     padding: 0;
     color: var(--text-primary);
-    background: white;
-    font-family: var(--font-family);
+    background: var(--background-default); /* Using a variable for background */
+    font-family: 'Poppins', sans-serif; /* Apply Poppins font */
+    line-height: 1.6; /* Added for general text readability */
+    -webkit-font-smoothing: antialiased; /* For smoother font rendering */
+    -moz-osx-font-smoothing: grayscale; /* For smoother font rendering */
 }
 
 a {
@@ -16,12 +25,20 @@ a {
     box-sizing: border-box;
 }
 
+button {
+    padding: 12px 16px;
+    outline: none;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Global CSS Variables */
 :root {
-    /* colors */
+    /* Colors */
     --brand-primary: #F3C52C;
     --text-primary: #222325;
     --text-secondary: #818181;
-    --text-lightgrey:#EDEDED;
+    --text-lightgrey: #EDEDED;
     --text-bown: #5A2609;
 
     --block-primary: #ECF5FB;
@@ -31,20 +48,27 @@ a {
     --background-primary: #222325;
     --background-secondary: #F4F4F4;
     --background-error: #C13E2C;
-    --bg-green:#55AA72;
-    --bg-gold:#AE8600;
+    --bg-green: #55AA72;
+    --bg-gold: #AE8600;
     --bg-gray: #DCDCDD;
 
-    /* breakpoints */
+    /* Breakpoints */
     --xs: 0px;
     --sm: 600px;
     --md: 900px;
     --lg: 1100px;
-}
 
-button {
-    padding: 12px 16px;
-    outline: none;
-    border-radius: 8px;
-    border: none;
+    /* Other shared variables (from original HTML style block) */
+    --primary-color: #deb324;
+    --primary-dark-variant: #c99c1d;
+    --text-color: #2c3e50;
+    --light-text-color: #5d6d7e;
+    --background-light: #f5f7fa;
+    --background-dark: #eef2f6;
+    --card-background: #ffffff;
+    --border-radius: 15px;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    --transition-speed: 0.4s ease-out;
+    --gap-size: 15px;
 }

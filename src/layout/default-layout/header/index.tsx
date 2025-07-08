@@ -77,7 +77,7 @@ const Header: React.FC = () => {
             {t("about-us")} 
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('faq')}>
-            {t("faq")}
+            {t("tariff")}
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('partners')}>
             {t("partners")}
