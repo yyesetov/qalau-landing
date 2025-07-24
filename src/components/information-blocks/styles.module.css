@@ -81,6 +81,32 @@
 }
 
 
+.appLinks {
+   position: absolute;
+   bottom: 20px;
+   
+   left: 50%;
+   transform: translateX(-50%);
+   display: flex;
+   align-items: center;
+   gap: 50px;
+
+   margin-top: 20px;
+}
+
+.appLink {
+    width: 160px;
+    background: #212121;
+    border-radius: 10px;
+    padding: 5px 0;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #fff;
+    /* border: 1px solid #fff; */
+    
+
+}
 
 /* --lg */
 @media (max-width: 1100px) {

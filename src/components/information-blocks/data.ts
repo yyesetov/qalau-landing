@@ -31,3 +31,4 @@ export const BLOCKS = [
 ];
 
 
+export const PLAY_MARKET = 'https://play.google.com/store/apps/details?id=kz.buildtech.flutter_eqalau';

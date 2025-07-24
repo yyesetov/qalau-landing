@@ -5,12 +5,13 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import styles from './styles.module.css';
-// import ArrowRight from '@/assets/arrow-right.png';
 import ArrowRight from '../../../public/assets/arrow-right.png';
 import EqMobile from "../../../public/assets/information-blocks/mobile-eqalau.png";
 import { useDeviceType } from '@/hooks/useDeviceType';
 import InformationBlocksMobile from './mobile';
+import { APP_STORE, PLAY_MARKET } from '@/config/constants';
 
+import { PlayMarket,AppleIcon } from './icons';
 
 
 const InformationBlocks: React.FC = () => {
@@ -53,12 +54,27 @@ const InformationBlocks: React.FC = () => {
           <Link href={`${BASE_URL}/auth/sign-up`}>
             <button className={styles.btn} >{t("register")}</button>
           </Link>
+
+        
         </div>
+
+       
       </div>
 
       <div className={styles.banner}>
-
         <Image src={EqMobile} alt='banner' width={445} height={700}  />
+        <div className={styles.appLinks}>
+          <Link className={styles.appLink} href={PLAY_MARKET} target="_blank">
+            <PlayMarket />
+            <b>Google Play</b>
+          </Link>
+
+          <Link className={styles.appLink} href={APP_STORE} target="_blank">
+            <AppleIcon />
+            <b>App Store</b>
+            
+          </Link>
+        </div>
       </div>
     </div>
   );
