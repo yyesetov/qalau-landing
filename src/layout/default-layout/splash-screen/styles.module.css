@@ -1,9 +1,12 @@
-
-
 .screen {
     width: 100%;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    background: var(--background-default);
+}
+
+.screen img {
+    animation: pulseGlow 1.8s ease-in-out infinite;
 }

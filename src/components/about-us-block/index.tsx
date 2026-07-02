@@ -1,47 +1,39 @@
 'use client';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import styles from './styles.module.css';
 
-// import { STATISTICS } from './data';
-import AboutUsMobileBlock from './mobile';
-import { useDeviceType } from '@/hooks/useDeviceType';
 import EqAdminImg from "../../../public/assets/about-us/eq-admin.png";
+import Reveal from '../reveal';
 
 const AboutUsBlock = () => {
-  const isMobile = useDeviceType();
+  const t = useTranslations('AboutUs');
 
-  if(isMobile) {
-    return <AboutUsMobileBlock />;
-  }
   return (
-    <div id='about-us' className={styles.wrapper}>
-      <div className={styles.contentLeft}>
-        <div className={styles.title}>О нас</div>
-        <div className={styles.description}>
-          <div>
-          eQalau - Информационная система по цифровизации строительного процесса
-          </div>
-          <div>
-          Система объединяет передовые инструменты для планирования, мониторинга, контроля качества и аналитики.
-          </div>
-        </div>
+    <section id='about-us' className={styles.wrapper}>
+      <div className={styles.glow} />
 
-        {/* <div className={styles.statistics}>
-          {STATISTICS.map(item => (
-            <div key={item.id} className={styles.statistic}>
-              <div className={styles.statTitle}>{item.title}</div>
-              <div className={styles.statSubtitle}>{item.subtitle}</div>
-            </div>
-          ))}
-        </div> */}
-      </div>
-      <div className={styles.contentRight}>
-        <div className={styles.bluredBg}>
-          
+      <div className={styles.contentLeft}>
+        <Reveal>
+          <h2 className={styles.title}>{t('title')}</h2>
+        </Reveal>
+
+        <div className={styles.description}>
+          <Reveal delay={100}>
+            <p className={styles.lead}>{t('lead')}</p>
+          </Reveal>
+          <Reveal delay={200}>
+            <p className={styles.text}>{t('text')}</p>
+          </Reveal>
         </div>
-        <Image src={EqAdminImg} alt='eq-admin' className={styles.image} height={600}/>
       </div>
-    </div>
+
+      <Reveal direction="right" delay={150} className={styles.contentRight}>
+        <div className={styles.imageFrame}>
+          <Image src={EqAdminImg} alt='Панель управления eQalau' className={styles.image} height={600} />
+        </div>
+      </Reveal>
+    </section>
   );
 };
 

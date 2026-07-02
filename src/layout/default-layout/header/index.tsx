@@ -7,7 +7,7 @@ import clsx from 'classnames';
 import Cookies from 'js-cookie';
 
 import styles from './styles.module.css';
-import BrandIcon from '../../../../public/assets/brand-logo.svg';
+import BrandIcon from '../../../../public/assets/brand-logo-light.svg';
 import { isTokenExpired } from '@/utils';
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/config/app-keys';
 import { useRouter } from 'next/navigation';
@@ -24,6 +24,7 @@ const Header: React.FC = () => {
   const router = useRouter();
   const t = useTranslations("Header");
   const [isAuth ,setIsAuth] = React.useState(false);
+  const [isScrolled, setIsScrolled] = React.useState(false);
 
 
   const scrollTo = (id: string) => {
@@ -58,20 +59,24 @@ const Header: React.FC = () => {
     };
 
     initApp();
-    
+
   },[]);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
 
   return (
-    <header className={styles.wrapper}>
-      <Image src={BrandIcon} alt='Brand Icon' />
+    <header className={clsx(styles.wrapper, isScrolled && styles.scrolled)}>
+      <Image src={BrandIcon} alt='Brand Icon' className={styles.brand} />
       <div className={styles.logoWrapper}>
         <div className={styles.linkWrapper}>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo('problem-solution')}> 
             {t("problem-solution")}
-          </div>
-          <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("factoring")}> 
-            {t("factoring")} 
           </div>
           <div className={clsx(styles.link, styles.navLink)} onClick={() => scrollTo("about-us")}>
             {t("about-us")} 
@@ -89,8 +94,8 @@ const Header: React.FC = () => {
         <React.Fragment> 
           <div 
             onClick={onSelectKaz}
-            className={clsx(styles.link, styles.authLink,CURR_LOCALE === 'kk' && styles.activeLink)}> 
-              Каз
+            className={clsx(styles.link, styles.authLink,CURR_LOCALE === 'kk' && styles.activeLink)}>
+              Қаз
           </div>
           <div 
             onClick={onSelectRu}

@@ -1,82 +1,148 @@
-
 .wrapper {
-    position: relative;
-    background: var(--background-primary);
-    height: 712px;
     width: 100%;
-    overflow: hidden;
-    border-radius: 24px;
-   
-    z-index: 1;
 }
 
-.wrapper::after{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, rgba(174, 134, 0, 1) 0%, rgba(174, 134, 0, 0) 100%);
-    pointer-events: none; /* Ensure the overlay doesn’t block interactions */
-    opacity: 0.48;
-    z-index: 0;
-    
-}
-
-.container {
-    padding: 64px 56px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* background: inherit; */
-    color: #fff;
-    z-index: 1000;
-}
-
-.content {
-    margin-top: 70px;
-}
-
-.line {
-    margin: 44px 0;
-    border: none;
-    height: 0.5px;
-    background-color: #DCDCDD;
+.head {
+    text-align: center;
+    margin-bottom: 48px;
 }
 
 .title {
- color: var( --background-default);
- font-size: 44px;
- text-align: center;
- line-height: 56px;
- font-weight: 500;   
- mix-blend-mode:hard-light;
+    margin: 0;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
 }
 
-.contentTop {
+.titleArrow {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.titleAccent {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
-    gap: 25px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
 }
 
-.contentBottom {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
-    gap: 25px;
+.cell {
+    display: flex;
 }
 
-.contentItem {
+.card {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 14px;
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.contentTitle {
-    font-size: 20px;
-    line-height: 24px;
-    color: var(--text-default);
-    font-weight: 400;
+.card:hover {
+    transform: translateY(-6px);
+    background: var(--glass-bg-hover);
+    border-color: rgba(245, 166, 35, 0.35);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.iconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+}
+
+.problemTag,
+.solutionTag {
+    width: fit-content;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.problemTag {
+    color: #FF8A73;
+    background: rgba(193, 62, 44, 0.16);
+    border: 1px solid rgba(193, 62, 44, 0.4);
+}
+
+.solutionTag {
+    color: var(--brand-primary);
+    background: var(--brand-soft);
+    border: 1px solid rgba(245, 166, 35, 0.4);
+}
+
+.problemText {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+.dividerArrow {
+    color: var(--brand-primary);
+    font-size: 16px;
+}
+
+.solutionText {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-lightgrey);
+}
+
+/* --md */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .head {
+        margin-bottom: 32px;
+    }
+    .card {
+        padding: 22px;
+    }
 }

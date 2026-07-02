@@ -1,0 +1,240 @@
+.wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.sectionTitle {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+/* partner logos marquee */
+.marquee {
+    overflow: hidden;
+    position: relative;
+    padding: 8px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+}
+
+.partner {
+    flex-shrink: 0;
+    width: 320px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.partner:hover {
+    background: var(--glass-bg-hover);
+    border-color: rgba(245, 166, 35, 0.35);
+}
+
+.partnerLogo {
+    flex-shrink: 0;
+    width: auto;
+    height: 56px;
+    object-fit: contain;
+    filter: grayscale(0.6) brightness(1.1);
+    opacity: 0.85;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.partner:hover .partnerLogo {
+    filter: none;
+    opacity: 1;
+}
+
+.partnerTitle {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* contacts panel */
+.contactsBlock {
+    border-radius: 28px;
+    background: var(--background-elevated);
+    border: 1px solid var(--glass-border);
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bluredBg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.5) 0%, transparent 65%);
+    filter: blur(140px);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.35;
+    animation: pulseGlow 11s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.contactContent {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    justify-content: space-between;
+}
+
+.contactTitle {
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    font-weight: 600;
+    max-width: 640px;
+}
+
+.messangers {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.whatsapp,
+.telegram {
+    cursor: pointer;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp {
+    background-color: #50CD5E;
+}
+
+.telegram {
+    background: #2CA5E0;
+}
+
+.whatsapp:hover,
+.telegram:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.messangerTitle {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.contactBottom {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.mailPhone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mpDivider {
+    height: 1px;
+    background: var(--glass-border);
+}
+
+.mpItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mpTitle {
+    color: var(--brand-primary);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.eqInfo {
+    flex: 1;
+    color: var(--text-secondary);
+    text-align: right;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .wrapper {
+        gap: 28px;
+    }
+    .partner {
+        width: 260px;
+        padding: 14px 16px;
+    }
+    .partnerLogo {
+        height: 44px;
+    }
+    .contactsBlock {
+        padding: 32px 20px;
+        border-radius: 20px;
+    }
+    .contactTitle {
+        font-size: 18px;
+    }
+    .messangerTitle {
+        font-size: 15px;
+        line-height: 24px;
+    }
+    .contactContent {
+        gap: 44px;
+    }
+    .contactBottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .mailPhone {
+        width: 100%;
+    }
+    .mpTitle {
+        font-size: 16px;
+    }
+    .eqInfo {
+        text-align: left;
+    }
+}

@@ -1,19 +1,26 @@
-/* styles/globals.css */
-
-/* Import Google Fonts at the top */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* styles/globals.css — eQalau dark "aurora" theme */
 
 /* Base Styles */
+html {
+    scroll-behavior: smooth;
+}
+
 html,
 body {
     margin: 0;
     padding: 0;
     color: var(--text-primary);
-    background: var(--background-default); /* Using a variable for background */
-    font-family: 'Poppins', sans-serif; /* Apply Poppins font */
-    line-height: 1.6; /* Added for general text readability */
-    -webkit-font-smoothing: antialiased; /* For smoother font rendering */
-    -moz-osx-font-smoothing: grayscale; /* For smoother font rendering */
+    background: var(--background-default);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-image:
+        radial-gradient(1200px 600px at 80% -10%, rgba(245, 166, 35, 0.08), transparent 60%),
+        radial-gradient(1000px 700px at -10% 30%, rgba(56, 97, 251, 0.07), transparent 60%);
+    background-repeat: no-repeat;
 }
 
 a {
@@ -30,57 +37,108 @@ button {
     outline: none;
     border-radius: 8px;
     border: none;
+    font-family: inherit;
+}
+
+::selection {
+    background: rgba(245, 166, 35, 0.35);
+    color: #fff;
+}
+
+/* anchor sections should not hide under the sticky header */
+[id] {
+    scroll-margin-top: 96px;
 }
 
 /* Global CSS Variables */
 :root {
-    /* Colors */
-    --brand-primary: #F3C52C;
-    --text-primary: #222325;
-    --text-secondary: #818181;
-    --text-lightgrey: #EDEDED;
+    /* Core dark palette */
+    --background-default: #070B14;
+    --background-elevated: #0C1220;
+    --background-primary: #0C1220;
+    --background-secondary: #111a2e;
+    --background-error: #C13E2C;
+
+    --text-primary: #F2F5FA;
+    --text-secondary: #9AA5BB;
+    --text-lightgrey: #C7CEDC;
     --text-bown: #5A2609;
 
-    --block-primary: #ECF5FB;
-    --block-secondary: #7F889A;
+    /* Brand accent (orange) */
+    --brand-primary: #F5A623;
+    --brand-primary-strong: #F08C1A;
+    --brand-soft: rgba(245, 166, 35, 0.14);
+    --accent-gradient: linear-gradient(120deg, #FFD34D 0%, #F5A623 45%, #F08C1A 100%);
 
-    --background-default: #FFFFFF;
-    --background-primary: #222325;
-    --background-secondary: #F4F4F4;
-    --background-error: #C13E2C;
+    /* Secondary glow color for aurora */
+    --aurora-blue: #3861FB;
+
+    /* Glass surfaces */
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-bg-hover: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-blur: 18px;
+
+    /* Legacy aliases still referenced in a few places */
+    --block-primary: #101a30;
+    --block-secondary: #9AA5BB;
     --bg-green: #55AA72;
-    --bg-gold: #AE8600;
-    --bg-gray: #DCDCDD;
+    --bg-gold: #F5A623;
+    --bg-gray: #2A3245;
+    --card-background: var(--glass-bg);
+    --border-color: var(--glass-border);
+    --primary-color: var(--text-primary);
+    --secondary-text-color: var(--text-secondary);
+    --corporate-color: var(--brand-primary);
+    --border-radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --hover-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+    --transition-speed: 0.3s ease;
+    --gap-size: 20px;
 
-    /* Breakpoints */
+    /* Breakpoints (reference) */
     --xs: 0px;
     --sm: 600px;
     --md: 900px;
     --lg: 1100px;
+}
 
-    /* Other shared variables (from original HTML style block) */
-    --primary-color: #deb324;
-    --primary-dark-variant: #c99c1d;
-    --text-color: #2c3e50;
-    --light-text-color: #5d6d7e;
-    --background-light: #f5f7fa;
-    --background-dark: #eef2f6;
-    --card-background: #ffffff;
-    --border-radius: 15px;
-    --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    --hover-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-    --transition-speed: 0.4s ease-out;
-    --gap-size: 15px;
+/* Shared keyframes */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+}
 
-    --primary-color: #2c3e50;
-    --secondary-text-color: #5d6d7e;
-    --corporate-color: #deb324;
-    --background-light: #f4f6f9;
-    --card-background: #ffffff;
-    --border-color: #eef2f6;
-    --border-radius: 12px;
-    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    --hover-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    --transition-speed: 0.3s ease;
-    --gap-size: 20px;
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
 }

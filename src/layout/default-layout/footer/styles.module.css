@@ -1,15 +1,16 @@
 .wrapper {
+    margin-top: 40px;
     padding: 30px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
+    border-top: 1px solid var(--glass-border);
 }
 
 .text {
     font-size: 12px;
     font-weight: 400;
-    color: var(--text-primary);
+    color: var(--text-secondary);
 }
 
 .linkWrapper {
@@ -20,9 +21,11 @@
 
 .link {
     cursor: pointer;
+    transition: color 0.2s ease;
 }
+
 .link:hover {
-    text-decoration: underline;
+    color: var(--text-primary);
 }
 
 .messanger {
@@ -33,20 +36,28 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.messanger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 .whatsapp {
     background: #50CD5E;
 }
+
 .telegram {
     background: #2CA5E0;
 }
+
 .line {
     display: none;
 }
 
 /* --md */
 @media (max-width: 900px) {
-    
     .wrapper {
         gap: 16px;
         flex-direction: column;
@@ -60,7 +71,9 @@
     }
     .line {
         display: block;
-       border-top: 0.5px solid #DCDCDD; 
-       width: 100%;
+        border: none;
+        border-top: 1px solid var(--glass-border);
+        width: 100%;
+        margin: 0;
     }
 }

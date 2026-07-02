@@ -3,7 +3,7 @@ export type Locale = (typeof locales)[number];
 
 
 export const LOCALES = {
-  'kk': 'Каз',
+  'kk': 'Қаз',
   'ru': 'Рус'
 };
 export const locales = ['ru', 'kk'] as const;

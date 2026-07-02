@@ -3,30 +3,10 @@ import Clock from '../../../public/assets/information-blocks/clock.png';
 import Settings from '../../../public/assets/information-blocks/settings.png';
 import Building from '../../../public/assets/information-blocks/building.png';
 
+/* titles/descriptions live in messages/*.json (InformationBlocks.block{n}Title / block{n}Description) */
 export const BLOCKS = [
-  {
-    id: 1,
-    title: 'Сокращение расходов на бумагу',
-    description: 'В среднем, расход меньше на 18 тонн в год',
-    image: File,
-  },
-  {
-    id: 2,
-    title: 'Сокращение срока документооборота',
-    description: 'Процесс ускоряется и упрощается до нескольких кликов',
-    image: Clock,
-  },
-  {
-    id: 3,
-    title: 'Прозрачность всех процессов',
-    description: 'В среднем, расход меньше на 18 тонн в год',
-    image: Settings,
-  },
-  {
-    id: 4,
-    title: 'Эффективное управление проектами',
-    description: 'Подсветка «алертов», статистика, продуманные уведомления',
-    image: Building,
-  },
+  { id: 1, image: File },
+  { id: 2, image: Clock },
+  { id: 3, image: Settings },
+  { id: 4, image: Building },
 ];
-

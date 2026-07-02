@@ -1,78 +1,128 @@
 .wrapper {
-    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 18px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background: rgba(7, 11, 20, 0.55);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+}
+
+.wrapper.scrolled {
+    padding: 12px 32px;
+    background: rgba(7, 11, 20, 0.82);
+    border-bottom-color: var(--glass-border);
+}
+
+.brand {
+    height: 32px;
+    width: auto;
 }
 
 .logoWrapper {
     gap: 100px;
     display: flex;
     align-items: center;
-
 }
+
 .linkWrapper {
-    gap: 24px;
+    gap: 8px;
     display: flex;
     align-items: center;
 }
+
 .link {
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-primary);
-}
-.navLink:hover {
-    text-decoration: underline;
+    color: var(--text-secondary);
+    transition: color 0.2s ease, background 0.2s ease;
 }
 
+.navLink {
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+.navLink:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg-hover);
+}
 
 .authWrapper {
-    gap: 24px;
+    gap: 16px;
     display: flex;
     align-items: center;
 }
 
 .authBtn {
-    background-color: var(--brand-primary);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #14100A;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--accent-gradient);
+    background-size: 180% 180%;
+    box-shadow: 0 0 0 1px rgba(245, 166, 35, 0.35), 0 8px 24px rgba(245, 166, 35, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.authBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgba(245, 166, 35, 0.5), 0 12px 32px rgba(245, 166, 35, 0.4);
+    animation: gradientShift 3s ease infinite;
 }
 
 .authLink {
-    padding: 8px;
+    padding: 6px 10px;
     cursor: pointer;
-    color: var(--block-secondary);
+    border-radius: 8px;
+    color: var(--text-secondary);
 }
+
+.authLink:hover {
+    color: var(--text-primary);
+}
+
 .activeLink {
-    border-bottom: 2px solid;
-    border-color: var(--brand-primary);
-    color: var( --text-primary);
+    color: var(--brand-primary);
+    background: var(--brand-soft);
 }
 
 .menuToggle {
     display: none;
     cursor: pointer;
 }
+
 .hamburger {
     width: 30px;
     height: 3px;
-    background-color: var(--background-primary);
+    background-color: var(--text-primary);
     margin: 5px 0;
 }
+
 .mobileMenu {
     display: flex;
     flex-direction: column;
     gap: 16px;
     padding: 16px;
-    background-color: var(--background-default);
+    background-color: var(--background-elevated);
     position: absolute;
     top: 60px;
     right: 0;
     height: calc(100vh - 60px);
     width: 100%;
     z-index: 10;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--glass-border);
     animation: slideDown 0.3s ease forwards;
 }
+
 .mobileAuthWrapper {
     display: none;
 }
@@ -85,17 +135,6 @@
     100% {
         transform: translateX(0);
         opacity: 1;
-    }
-}
-
-@keyframes slideUp {
-    0% {
-        transform: translateX(0);
-        opacity: 1;
-    }
-    100% {
-        transform: translateX(-100%);
-        opacity: 0;
     }
 }
 
@@ -119,9 +158,9 @@
     .link {
         display: block;
     }
-
-    .mobileAuthWrapper{
+    .mobileAuthWrapper {
         display: flex;
+        align-items: center;
         gap: 10px;
     }
 }
@@ -129,24 +168,32 @@
 /* --sm */
 @media (max-width: 600px) {
     .wrapper {
-        padding: 16px;
+        padding: 14px 16px;
+    }
+    .wrapper.scrolled {
+        padding: 10px 16px;
+    }
+    .brand {
+        height: 26px;
     }
 }
 
 .none {
     display: none;
 }
+
 .langSelect {
     position: absolute;
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 10px;
-    background: #fff;
+    background: var(--background-elevated);
+    border: 1px solid var(--glass-border);
     top: 100%;
     z-index: 1000;
     width: 100%;
-    box-shadow: 5px 5px 5px #ddd;
+    box-shadow: var(--shadow);
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
 }
